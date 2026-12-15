@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROFED Student Grade Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0px}.top-0{top:0px}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-40{height:10rem}.h-5{height:1.25rem}.h-9{height:2.25rem}.max-h-72{max-height:18rem}.min-h-screen{min-height:100vh}.w-24{width:6rem}.w-5{width:1.25rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.divide-x > :not([hidden]) ~ :not([hidden]){--tw-divide-x-reverse:0;border-right-width:calc(1px * var(--tw-divide-x-reverse));border-left-width:calc(1px * calc(1 - var(--tw-divide-x-reverse)))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-100 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249 / var(--tw-divide-opacity, 1))}.divide-slate-200 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(226 232 240 / var(--tw-divide-opacity, 1))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-indigo-300{--tw-border-opacity:1;border-color:rgb(165 180 252 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-50\/40{background-color:rgb(238 242 255 / 0.4)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-50\/70{background-color:rgb(248 250 252 / 0.7)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-indigo-600{--tw-gradient-from:#4f46e5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(79 70 229 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-blue-600{--tw-gradient-to:#2563eb var(--tw-gradient-to-position)}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-3{padding-bottom:0.75rem}.pb-6{padding-bottom:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-tight{line-height:1.25}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-indigo-100{--tw-text-opacity:1;color:rgb(224 231 255 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.accent-indigo-600{accent-color:#4f46e5}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-50\/80:hover{background-color:rgb(238 242 255 / 0.8)}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-900:hover{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.focus\:border-indigo-500:focus{--tw-border-opacity:1;border-color:rgb(99 102 241 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-indigo-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(99 102 241 / var(--tw-ring-opacity, 1))}@media (min-width: 640px){.sm\:block{display:block}.sm\:inline-flex{display:inline-flex}.sm\:w-auto{width:auto}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-right{text-align:right}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}</style><style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0px}.top-0{top:0px}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-40{height:10rem}.h-5{height:1.25rem}.h-9{height:2.25rem}.max-h-72{max-height:18rem}.min-h-screen{min-height:100vh}.w-24{width:6rem}.w-5{width:1.25rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.divide-x > :not([hidden]) ~ :not([hidden]){--tw-divide-x-reverse:0;border-right-width:calc(1px * var(--tw-divide-x-reverse));border-left-width:calc(1px * calc(1 - var(--tw-divide-x-reverse)))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-100 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249 / var(--tw-divide-opacity, 1))}.divide-slate-200 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(226 232 240 / var(--tw-divide-opacity, 1))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-indigo-300{--tw-border-opacity:1;border-color:rgb(165 180 252 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-50\/40{background-color:rgb(238 242 255 / 0.4)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-50\/70{background-color:rgb(248 250 252 / 0.7)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-indigo-600{--tw-gradient-from:#4f46e5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(79 70 229 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-blue-600{--tw-gradient-to:#2563eb var(--tw-gradient-to-position)}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-3{padding-bottom:0.75rem}.pb-6{padding-bottom:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-tight{line-height:1.25}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-indigo-100{--tw-text-opacity:1;color:rgb(224 231 255 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.accent-indigo-600{accent-color:#4f46e5}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-50\/80:hover{background-color:rgb(238 242 255 / 0.8)}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-900:hover{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.focus\:border-indigo-500:focus{--tw-border-opacity:1;border-color:rgb(99 102 241 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-indigo-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(99 102 241 / var(--tw-ring-opacity, 1))}@media (min-width: 640px){.sm\:block{display:block}.sm\:inline-flex{display:inline-flex}.sm\:w-auto{width:auto}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-right{text-align:right}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}</style></head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+          G
+        </div>
+        <div>
+          <h1 class="font-bold text-slate-900 text-base sm:text-lg leading-tight">Student Grade Portal</h1>
+          <p class="text-xs text-slate-500 hidden sm:block">2nd Semester • BSED Science 2-1, 2-2 &amp; BECED 1-3</p>
+        </div>
+      </div>
+
+      <div id="navControls" class="flex items-center gap-2">
+        <span id="datasetBadge" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">114 Students • 3 Classes Ready</span>
+        
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8">
+
+    <!-- ==================== STUDENT LOOKUP VIEW ==================== -->
+    <section id="studentView" class="fade-in hidden">
+      <div class="max-w-xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="text-center mb-6">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 mb-2">
+            Unified Class Lookup
+          </span>
+          <h2 class="text-2xl font-bold text-slate-900">Check Your Final Grade</h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Enter your Student Number below to view your Midterm, Final Term, and Final Grade breakdown.
+          </p>
+        </div>
+
+        <form id="lookupForm" onsubmit="lookupStudent(event)" autocomplete="off" class="space-y-4">
+          <div>
+            <label for="studentIdInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+              Student Number
+            </label>
+            <input type="text" id="studentIdInput" name="student_lookup_id_nofill" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="e.g., 25-0060 or 26-3278" required="" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 font-medium text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+          </div>
+
+          <div id="lastNameGroup" class="">
+            <label for="lastNameInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+              Last Name (Verification)
+            </label>
+            <input type="text" id="lastNameInput" name="student_lookup_ln_nofill" autocomplete="off" placeholder="e.g., ABIA" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 font-medium text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+          </div>
+
+          <div id="lookupError" class="hidden p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-medium"></div>
+
+          <button type="submit" class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm sm:text-base shadow-sm transition cursor-pointer">
+            View My Grade Breakdown
+          </button>
+        </form>
+      </div>
+
+      <!-- Grade Result Card -->
+      <div id="resultContainer" class="hidden max-w-4xl mx-auto mt-8 space-y-6 fade-in">
+        <!-- Student Header & Summary -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-gradient-to-r from-indigo-600 to-blue-600 px-6 py-5 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-100">
+                <span id="resSection" class="bg-white/20 px-2.5 py-0.5 rounded-md"></span>
+                <span>•</span>
+                <span id="resCourse"></span>
+              </div>
+              <h3 id="resName" class="text-xl sm:text-2xl font-bold mt-1.5"></h3>
+              <p class="text-sm text-indigo-100 mt-0.5">Student Number: <span id="resId" class="font-mono font-semibold text-white"></span></p>
+            </div>
+
+            <div class="bg-white/15 backdrop-blur-sm rounded-xl px-5 py-3 text-left sm:text-right border border-white/20">
+              <div class="text-xs uppercase tracking-wider text-indigo-100 font-semibold">Final Grade</div>
+              <div id="resFinalGrade" class="text-3xl sm:text-4xl font-extrabold leading-none mt-1"></div>
+              <div id="resRemarks" class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-white text-indigo-700"></div>
+            </div>
+          </div>
+
+          <!-- Term Overview Strip -->
+          <div class="grid grid-cols-3 divide-x divide-slate-200 bg-slate-50/70 border-b border-slate-200">
+            <div class="p-4 text-center">
+              <div class="text-xs font-medium text-slate-500">Midterm Grade (50%)</div>
+              <div id="resMtg" class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5"></div>
+            </div>
+            <div class="p-4 text-center">
+              <div class="text-xs font-medium text-slate-500">Final Term Grade (50%)</div>
+              <div id="resFtg" class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5"></div>
+            </div>
+            <div class="p-4 text-center">
+              <div class="text-xs font-medium text-slate-500">Computed Average</div>
+              <div id="resAvg" class="text-lg sm:text-xl font-bold text-indigo-600 mt-0.5"></div>
+            </div>
+          </div>
+
+          <!-- Detailed Term Breakdowns -->
+          <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Midterm Card -->
+            <div class="border border-slate-200 rounded-xl p-5 bg-white">
+              <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+                <div>
+                  <h4 class="font-bold text-slate-900 text-base">Midterm Period</h4>
+                  <p class="text-xs text-slate-500">30% Written • 30% Performance • 40% Exam</p>
+                </div>
+                <span id="mtBadge" class="px-3 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-sm"></span>
+              </div>
+              <div id="mtComponents" class="space-y-4"></div>
+            </div>
+
+            <!-- Final Term Card -->
+            <div class="border border-slate-200 rounded-xl p-5 bg-white">
+              <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+                <div>
+                  <h4 class="font-bold text-slate-900 text-base">Final Term Period</h4>
+                  <p class="text-xs text-slate-500">30% Asynch • 30% Synch/F2F • 40% Exam</p>
+                </div>
+                <span id="ftBadge" class="px-3 py-1 rounded-lg bg-blue-50 text-blue-700 font-bold text-sm"></span>
+              </div>
+              <div id="ftComponents" class="space-y-4"></div>
+            </div>
+          </div>
+
+          <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p class="text-xs text-slate-500">
+              For score clarifications, please message your instructor directly with your Student Number.
+            </p>
+            <button onclick="clearLookup()" class="w-full sm:w-auto px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition cursor-pointer">
+              Clear &amp; Check Another Student
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TEACHER ADMIN VIEW ==================== -->
+    <section id="adminView" class="fade-in space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Teacher Grade Sheet Manager</h2>
+            <p class="text-sm text-slate-500 mt-1">
+              Upload your multi-sheet Excel workbook (<code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">.xlsx</code>). All sheets will be merged into one searchable student portal.
+            </p>
+          </div>
+          <button onclick="showStudentView()" class="px-4 py-2 rounded-lg border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50">
+            ← Back to Student Lookup
+          </button>
+        </div>
+
+        <!-- Upload Box -->
+        <div class="mt-6">
+          <label class="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-indigo-300 rounded-2xl bg-indigo-50/40 hover:bg-indigo-50/80 transition cursor-pointer">
+            <div class="text-center px-4">
+              <p class="text-sm font-semibold text-indigo-700">Click to select your Excel Grade Sheet (.xlsx / .xls)</p>
+              <p class="text-xs text-slate-500 mt-1">Automatically parses SCI2-1, SCI2-2, ECED1-3 (or any added class sheets)</p>
+            </div>
+            <input type="file" id="excelFileInput" accept=".xlsx,.xls" onchange="handleFileUpload(event)" class="hidden">
+          </label>
+        </div>
+
+        <!-- Security & Export Settings -->
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-semibold text-slate-800">Require Last Name Verification</div>
+              <div class="text-xs text-slate-500">Adds a second field so students must enter ID + Last Name</div>
+            </div>
+            <input type="checkbox" id="requireLastNameToggle" onchange="toggleLastNameSetting()" class="w-5 h-5 accent-indigo-600 rounded cursor-pointer">
+          </div>
+
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-semibold text-slate-800">Teacher Admin PIN</div>
+              <div class="text-xs text-slate-500">Protects this admin screen before exporting</div>
+            </div>
+            <input type="text" id="adminPinInput" value="1234" maxlength="10" class="w-24 px-3 py-1.5 text-sm font-mono border border-slate-300 rounded-lg bg-white text-center">
+          </div>
+        </div>
+
+        <!-- Loaded Summary & Standalone Export -->
+        <div id="adminSummaryBox" class="mt-6 space-y-4">
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="text-sm font-bold text-emerald-900" id="loadedStatsText">Successfully loaded 114 students across 3 classes.</div>
+              <div class="text-xs text-emerald-700 mt-0.5" id="loadedSheetsText">BSED SCIENCE 2-1 (37)  •  BSED SCIENCE 2-2 (34)  •  BECED 1-3 (43)</div>
+              <div id="missingIdWarning" class="text-xs text-amber-800 bg-amber-100 px-2.5 py-1 rounded mt-2 font-medium">Note: Missing Student Number for: PALACPAC, JEANLYN ANNE (ECED1-3). Add their ID in Excel so they can look up their grade.</div>
+            </div>
+            <button onclick="exportStandalonePortal()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer shrink-0">
+              Export Standalone Student HTML
+            </button>
+          </div>
+
+          <!-- Preview Table -->
+          <div class="border border-slate-200 rounded-xl overflow-hidden">
+            <div class="bg-slate-100 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-600 flex justify-between">
+              <span>Loaded Students Preview</span>
+              <span id="previewCount">114 records</span>
+            </div>
+            <div class="max-h-72 overflow-y-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 sticky top-0">
+                  <tr>
+                    <th class="py-2.5 px-3">Section</th>
+                    <th class="py-2.5 px-3">Student No.</th>
+                    <th class="py-2.5 px-3">Name</th>
+                    <th class="py-2.5 px-3 text-right">MTG</th>
+                    <th class="py-2.5 px-3 text-right">FTG</th>
+                    <th class="py-2.5 px-3 text-right">Final Grade</th>
+                  </tr>
+                </thead>
+                <tbody id="previewTableBody" class="divide-y divide-slate-100">
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0060</td>
+          <td class="py-2 px-3 text-slate-800">ABIA, CHRISTINE JANE MESTIO</td>
+          <td class="py-2 px-3 text-right font-mono">95.17</td>
+          <td class="py-2 px-3 text-right font-mono">93.77</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">94.47</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0064</td>
+          <td class="py-2 px-3 text-slate-800">AMADOR, EZRA MIKAELA SANTILLAN</td>
+          <td class="py-2 px-3 text-right font-mono">92.17</td>
+          <td class="py-2 px-3 text-right font-mono">91.39</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">91.78</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0053</td>
+          <td class="py-2 px-3 text-slate-800">ANQUILO, CHARMELLE LUCBAN</td>
+          <td class="py-2 px-3 text-right font-mono">93.23</td>
+          <td class="py-2 px-3 text-right font-mono">87.14</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">90.19</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0069</td>
+          <td class="py-2 px-3 text-slate-800">ASEJO, HANNA VERA</td>
+          <td class="py-2 px-3 text-right font-mono">92.63</td>
+          <td class="py-2 px-3 text-right font-mono">91.08</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">91.85</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0121</td>
+          <td class="py-2 px-3 text-slate-800">AYERAS, CHRISTALYN NATIVIDAD</td>
+          <td class="py-2 px-3 text-right font-mono">93.13</td>
+          <td class="py-2 px-3 text-right font-mono">93.14</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">93.14</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0213</td>
+          <td class="py-2 px-3 text-slate-800">BALCE, RACHEL ANN BURINAGA</td>
+          <td class="py-2 px-3 text-right font-mono">84.57</td>
+          <td class="py-2 px-3 text-right font-mono">89.81</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">87.19</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0105</td>
+          <td class="py-2 px-3 text-slate-800">BANDALA, KRYSTELLE BLANCE RUFINO</td>
+          <td class="py-2 px-3 text-right font-mono">87.67</td>
+          <td class="py-2 px-3 text-right font-mono">89.44</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">88.55</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0045</td>
+          <td class="py-2 px-3 text-slate-800">BAUTISTA, ADA CHRISTINE FALLORINA</td>
+          <td class="py-2 px-3 text-right font-mono">85.33</td>
+          <td class="py-2 px-3 text-right font-mono">82.72</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">84.02</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0079</td>
+          <td class="py-2 px-3 text-slate-800">BORBE, LHEANNE KYLA PINEDA</td>
+          <td class="py-2 px-3 text-right font-mono">87.60</td>
+          <td class="py-2 px-3 text-right font-mono">75.69</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">81.65</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0091</td>
+          <td class="py-2 px-3 text-slate-800">CABANA, KENNETH PELINGAN</td>
+          <td class="py-2 px-3 text-right font-mono">93.01</td>
+          <td class="py-2 px-3 text-right font-mono">91.12</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">92.07</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0150</td>
+          <td class="py-2 px-3 text-slate-800">CARIAS, RYCHELE SOLAS</td>
+          <td class="py-2 px-3 text-right font-mono">87.96</td>
+          <td class="py-2 px-3 text-right font-mono">87.31</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">87.63</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0059</td>
+          <td class="py-2 px-3 text-slate-800">CHAVEZ, ROGELIO, JR. DACUSCUS</td>
+          <td class="py-2 px-3 text-right font-mono">74.83</td>
+          <td class="py-2 px-3 text-right font-mono">90.53</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">82.68</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0040</td>
+          <td class="py-2 px-3 text-slate-800">DE GUZMAN, KING PETER NUÑEZ</td>
+          <td class="py-2 px-3 text-right font-mono">80.60</td>
+          <td class="py-2 px-3 text-right font-mono">91.97</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">86.29</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0101</td>
+          <td class="py-2 px-3 text-slate-800">DEL ROSARIO, CAMILLE BLANCAFLOR</td>
+          <td class="py-2 px-3 text-right font-mono">94.13</td>
+          <td class="py-2 px-3 text-right font-mono">87.97</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">91.05</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0099</td>
+          <td class="py-2 px-3 text-slate-800">DENI-AY, ANGEL -</td>
+          <td class="py-2 px-3 text-right font-mono">76.77</td>
+          <td class="py-2 px-3 text-right font-mono">82.12</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">79.44</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0074</td>
+          <td class="py-2 px-3 text-slate-800">ESTRELLA, KRISTINE LORAINE BUSTAMANTE</td>
+          <td class="py-2 px-3 text-right font-mono">89.71</td>
+          <td class="py-2 px-3 text-right font-mono">87.68</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">88.70</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0077</td>
+          <td class="py-2 px-3 text-slate-800">FLORES, REYMARK LANZAROTE</td>
+          <td class="py-2 px-3 text-right font-mono">82.00</td>
+          <td class="py-2 px-3 text-right font-mono">85.60</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">83.80</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0078</td>
+          <td class="py-2 px-3 text-slate-800">GABRIEL, PRINCESS STEFHAINE SANTIZO</td>
+          <td class="py-2 px-3 text-right font-mono">90.07</td>
+          <td class="py-2 px-3 text-right font-mono">87.91</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">88.99</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0125</td>
+          <td class="py-2 px-3 text-slate-800">GODOY, ABBY GAIL -</td>
+          <td class="py-2 px-3 text-right font-mono">90.03</td>
+          <td class="py-2 px-3 text-right font-mono">88.74</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">89.38</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0185</td>
+          <td class="py-2 px-3 text-slate-800">HALCON, RAM CHRISTAN BULAN</td>
+          <td class="py-2 px-3 text-right font-mono">97.37</td>
+          <td class="py-2 px-3 text-right font-mono">96.65</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">97.01</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0095</td>
+          <td class="py-2 px-3 text-slate-800">HAYAGAN, NOEMI RABAGO</td>
+          <td class="py-2 px-3 text-right font-mono">91.77</td>
+          <td class="py-2 px-3 text-right font-mono">95.60</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">93.69</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0092</td>
+          <td class="py-2 px-3 text-slate-800">HOSANA, JENNIFER ---</td>
+          <td class="py-2 px-3 text-right font-mono">81.53</td>
+          <td class="py-2 px-3 text-right font-mono">86.74</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">84.14</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0100</td>
+          <td class="py-2 px-3 text-slate-800">MANAHAN, SHANE BARATO</td>
+          <td class="py-2 px-3 text-right font-mono">91.86</td>
+          <td class="py-2 px-3 text-right font-mono">92.90</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">92.38</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0130</td>
+          <td class="py-2 px-3 text-slate-800">MANTILLA, ALIAH MAE BERGADO</td>
+          <td class="py-2 px-3 text-right font-mono">96.83</td>
+          <td class="py-2 px-3 text-right font-mono">96.83</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">96.83</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0106</td>
+          <td class="py-2 px-3 text-slate-800">MEDURA, JANA MAE BREDES</td>
+          <td class="py-2 px-3 text-right font-mono">94.91</td>
+          <td class="py-2 px-3 text-right font-mono">96.34</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">95.62</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0065</td>
+          <td class="py-2 px-3 text-slate-800">MILLION, JAMEELAH HEIBBY CAYAGO</td>
+          <td class="py-2 px-3 text-right font-mono">91.01</td>
+          <td class="py-2 px-3 text-right font-mono">90.55</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">90.78</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0370</td>
+          <td class="py-2 px-3 text-slate-800">PATAYAN, MART DHENIEL GATPO</td>
+          <td class="py-2 px-3 text-right font-mono">80.59</td>
+          <td class="py-2 px-3 text-right font-mono">89.05</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">84.82</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0058</td>
+          <td class="py-2 px-3 text-slate-800">PINEDA, PAULINE JOY RIVERO</td>
+          <td class="py-2 px-3 text-right font-mono">82.27</td>
+          <td class="py-2 px-3 text-right font-mono">89.65</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">85.96</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0054</td>
+          <td class="py-2 px-3 text-slate-800">RABANES, MICAH ANGELINE -</td>
+          <td class="py-2 px-3 text-right font-mono">84.27</td>
+          <td class="py-2 px-3 text-right font-mono">79.72</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">82.00</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0067</td>
+          <td class="py-2 px-3 text-slate-800">RODIL, BRYAN JARRYL SADABA</td>
+          <td class="py-2 px-3 text-right font-mono">92.61</td>
+          <td class="py-2 px-3 text-right font-mono">93.51</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">93.06</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0075</td>
+          <td class="py-2 px-3 text-slate-800">RULOMA, PRINCESS MARINEL FINULIAR</td>
+          <td class="py-2 px-3 text-right font-mono">90.47</td>
+          <td class="py-2 px-3 text-right font-mono">93.05</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">91.76</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">24-3740</td>
+          <td class="py-2 px-3 text-slate-800">SANTOS, JEFF  CLAIRENCE PINTO</td>
+          <td class="py-2 px-3 text-right font-mono">87.80</td>
+          <td class="py-2 px-3 text-right font-mono">81.63</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">84.72</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0076</td>
+          <td class="py-2 px-3 text-slate-800">SANTOS, PAOLO VILLANUEVA</td>
+          <td class="py-2 px-3 text-right font-mono">91.80</td>
+          <td class="py-2 px-3 text-right font-mono">91.55</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">91.67</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0057</td>
+          <td class="py-2 px-3 text-slate-800">TAMONDONG, ARNEL BARRUN</td>
+          <td class="py-2 px-3 text-right font-mono">97.77</td>
+          <td class="py-2 px-3 text-right font-mono">98.26</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">98.02</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0039</td>
+          <td class="py-2 px-3 text-slate-800">TEFORA, GERALD DONEZA</td>
+          <td class="py-2 px-3 text-right font-mono">97.11</td>
+          <td class="py-2 px-3 text-right font-mono">97.17</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">97.14</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0041</td>
+          <td class="py-2 px-3 text-slate-800">TEPACE, JOHN ZEN NUELAN</td>
+          <td class="py-2 px-3 text-right font-mono">90.80</td>
+          <td class="py-2 px-3 text-right font-mono">89.85</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">90.32</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-1</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0102</td>
+          <td class="py-2 px-3 text-slate-800">VERANO, SOFIA GRACE PARAGAS</td>
+          <td class="py-2 px-3 text-right font-mono">89.03</td>
+          <td class="py-2 px-3 text-right font-mono">86.31</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">87.67</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0129</td>
+          <td class="py-2 px-3 text-slate-800">ALVARO, RHEA CLAIRE RUIZ</td>
+          <td class="py-2 px-3 text-right font-mono">91.40</td>
+          <td class="py-2 px-3 text-right font-mono">79.34</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">85.37</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0081</td>
+          <td class="py-2 px-3 text-slate-800">ANDALIS, AVRIL INGRID VALENZUELA</td>
+          <td class="py-2 px-3 text-right font-mono">80.34</td>
+          <td class="py-2 px-3 text-right font-mono">80.89</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">80.62</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0379</td>
+          <td class="py-2 px-3 text-slate-800">AREVALO, GABRIEL ADRIAN ESPINO</td>
+          <td class="py-2 px-3 text-right font-mono">94.10</td>
+          <td class="py-2 px-3 text-right font-mono">93.24</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">93.67</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0050</td>
+          <td class="py-2 px-3 text-slate-800">AUJERO, CLEODARN YVANIC FERMANTEZ</td>
+          <td class="py-2 px-3 text-right font-mono">92.90</td>
+          <td class="py-2 px-3 text-right font-mono">87.78</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">90.34</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0055</td>
+          <td class="py-2 px-3 text-slate-800">BACO, NATHALIE ROSE VALERA</td>
+          <td class="py-2 px-3 text-right font-mono">81.10</td>
+          <td class="py-2 px-3 text-right font-mono">91.42</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">86.26</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">24-0122</td>
+          <td class="py-2 px-3 text-slate-800">BAJA, QUEENCY MAE RESERVA</td>
+          <td class="py-2 px-3 text-right font-mono">83.40</td>
+          <td class="py-2 px-3 text-right font-mono">88.22</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">85.81</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0036</td>
+          <td class="py-2 px-3 text-slate-800">BALIAO, PRECIOUS KATE SAQUILON</td>
+          <td class="py-2 px-3 text-right font-mono">90.34</td>
+          <td class="py-2 px-3 text-right font-mono">95.24</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">92.79</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0097</td>
+          <td class="py-2 px-3 text-slate-800">BERNARDO, PAULA JANE REBAYA</td>
+          <td class="py-2 px-3 text-right font-mono">96.60</td>
+          <td class="py-2 px-3 text-right font-mono">97.41</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">97.00</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0147</td>
+          <td class="py-2 px-3 text-slate-800">BORBE, YESHA SHANELLE LUCHING</td>
+          <td class="py-2 px-3 text-right font-mono">90.90</td>
+          <td class="py-2 px-3 text-right font-mono">79.56</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">85.23</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0407</td>
+          <td class="py-2 px-3 text-slate-800">CALVARIO, JENNELYN SELODIO</td>
+          <td class="py-2 px-3 text-right font-mono">89.56</td>
+          <td class="py-2 px-3 text-right font-mono">94.80</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">92.18</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0084</td>
+          <td class="py-2 px-3 text-slate-800">CASTRO, ANTHONY EGIPTO</td>
+          <td class="py-2 px-3 text-right font-mono">91.10</td>
+          <td class="py-2 px-3 text-right font-mono">96.68</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">93.89</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0122</td>
+          <td class="py-2 px-3 text-slate-800">DE JESUS, PRINCESS NICOLE BANTA</td>
+          <td class="py-2 px-3 text-right font-mono">89.84</td>
+          <td class="py-2 px-3 text-right font-mono">94.66</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">92.25</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0146</td>
+          <td class="py-2 px-3 text-slate-800">DELA CRUZ, ISABEL EUNICE INGAD</td>
+          <td class="py-2 px-3 text-right font-mono">81.46</td>
+          <td class="py-2 px-3 text-right font-mono">71.30</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">76.38</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0033</td>
+          <td class="py-2 px-3 text-slate-800">DEPRA, MARION ALJAY ARSENIO</td>
+          <td class="py-2 px-3 text-right font-mono">92.80</td>
+          <td class="py-2 px-3 text-right font-mono">95.97</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">94.39</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0094</td>
+          <td class="py-2 px-3 text-slate-800">GABAS, ANGEL MAY ESPONILLA</td>
+          <td class="py-2 px-3 text-right font-mono">90.14</td>
+          <td class="py-2 px-3 text-right font-mono">85.16</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">87.65</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0104</td>
+          <td class="py-2 px-3 text-slate-800">GARCIA, BENEDICT JAMES MOSENDE</td>
+          <td class="py-2 px-3 text-right font-mono">92.50</td>
+          <td class="py-2 px-3 text-right font-mono">90.80</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">91.65</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0153</td>
+          <td class="py-2 px-3 text-slate-800">GUERZON, GWEN JUNELLE MONTAÑEZ</td>
+          <td class="py-2 px-3 text-right font-mono">90.17</td>
+          <td class="py-2 px-3 text-right font-mono">90.46</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">90.31</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0103</td>
+          <td class="py-2 px-3 text-slate-800">HECHANOVA, JOHN KERBIE DEROJA</td>
+          <td class="py-2 px-3 text-right font-mono">89.20</td>
+          <td class="py-2 px-3 text-right font-mono">85.64</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">87.42</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0046</td>
+          <td class="py-2 px-3 text-slate-800">INSIGNE, PRINCE DWYANE NEBRES</td>
+          <td class="py-2 px-3 text-right font-mono">88.40</td>
+          <td class="py-2 px-3 text-right font-mono">88.93</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">88.66</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0056</td>
+          <td class="py-2 px-3 text-slate-800">MABALOT, DANIELA ROSE MORALES</td>
+          <td class="py-2 px-3 text-right font-mono">94.97</td>
+          <td class="py-2 px-3 text-right font-mono">96.68</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">95.83</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0090</td>
+          <td class="py-2 px-3 text-slate-800">MANALO, ALLAYSA CLAIRE KISKISAN</td>
+          <td class="py-2 px-3 text-right font-mono">86.34</td>
+          <td class="py-2 px-3 text-right font-mono">84.70</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">85.52</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0113</td>
+          <td class="py-2 px-3 text-slate-800">MARAGANA, ANGELBERT JALMASCO</td>
+          <td class="py-2 px-3 text-right font-mono">91.50</td>
+          <td class="py-2 px-3 text-right font-mono">95.41</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">93.45</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0071</td>
+          <td class="py-2 px-3 text-slate-800">MERCADO, NELZA MAREE CABRAL</td>
+          <td class="py-2 px-3 text-right font-mono">93.67</td>
+          <td class="py-2 px-3 text-right font-mono">95.43</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">94.55</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0142</td>
+          <td class="py-2 px-3 text-slate-800">NAEL, JOICE AVILA</td>
+          <td class="py-2 px-3 text-right font-mono">84.60</td>
+          <td class="py-2 px-3 text-right font-mono">81.73</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">83.16</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0096</td>
+          <td class="py-2 px-3 text-slate-800">PABLEO, MARK VINCENT ONATO</td>
+          <td class="py-2 px-3 text-right font-mono">92.17</td>
+          <td class="py-2 px-3 text-right font-mono">95.45</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">93.81</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0164</td>
+          <td class="py-2 px-3 text-slate-800">PEQUERO, MICCO TROWA REBUTOC</td>
+          <td class="py-2 px-3 text-right font-mono">84.66</td>
+          <td class="py-2 px-3 text-right font-mono">95.85</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">90.26</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0149</td>
+          <td class="py-2 px-3 text-slate-800">RAMOS, GRYCIA MAE CATALAN</td>
+          <td class="py-2 px-3 text-right font-mono">94.10</td>
+          <td class="py-2 px-3 text-right font-mono">92.37</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">93.24</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0089</td>
+          <td class="py-2 px-3 text-slate-800">REANZARES, CHRISTINE JANE CARANDANG</td>
+          <td class="py-2 px-3 text-right font-mono">86.64</td>
+          <td class="py-2 px-3 text-right font-mono">79.27</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">82.96</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0093</td>
+          <td class="py-2 px-3 text-slate-800">ROVERO, JACOB DOMINIC VILLANUEVA</td>
+          <td class="py-2 px-3 text-right font-mono">89.80</td>
+          <td class="py-2 px-3 text-right font-mono">85.61</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">87.70</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0035</td>
+          <td class="py-2 px-3 text-slate-800">SANCHEZ, KEN DENIEL REAMBONAZA</td>
+          <td class="py-2 px-3 text-right font-mono">91.60</td>
+          <td class="py-2 px-3 text-right font-mono">93.78</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">92.69</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0072</td>
+          <td class="py-2 px-3 text-slate-800">SARION, JOHN REY QUINAO</td>
+          <td class="py-2 px-3 text-right font-mono">88.27</td>
+          <td class="py-2 px-3 text-right font-mono">86.88</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">87.58</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0412</td>
+          <td class="py-2 px-3 text-slate-800">TANDANG, ALLESSANDRA BARRAMEDA</td>
+          <td class="py-2 px-3 text-right font-mono">89.80</td>
+          <td class="py-2 px-3 text-right font-mono">72.12</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">80.96</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0173</td>
+          <td class="py-2 px-3 text-slate-800">TELEWIK, JAN LESLIE BALILA</td>
+          <td class="py-2 px-3 text-right font-mono">91.16</td>
+          <td class="py-2 px-3 text-right font-mono">79.94</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">85.55</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">SCI2-2</td>
+          <td class="py-2 px-3 font-mono text-slate-900">25-0137</td>
+          <td class="py-2 px-3 text-slate-800">TUGAO, JASMIN BUNOAN</td>
+          <td class="py-2 px-3 text-right font-mono">90.16</td>
+          <td class="py-2 px-3 text-right font-mono">88.21</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">89.18</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-3278</td>
+          <td class="py-2 px-3 text-slate-800">AGUILAN, MA. ALLIYAH MIKAELA ARTETA</td>
+          <td class="py-2 px-3 text-right font-mono">74.71</td>
+          <td class="py-2 px-3 text-right font-mono">87.57</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">81.14</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-0524</td>
+          <td class="py-2 px-3 text-slate-800">ALAYON, AIZA RAMOS</td>
+          <td class="py-2 px-3 text-right font-mono">79.11</td>
+          <td class="py-2 px-3 text-right font-mono">92.09</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">85.60</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-3141</td>
+          <td class="py-2 px-3 text-slate-800">ALOJADO, LEIANNE ESLER</td>
+          <td class="py-2 px-3 text-right font-mono">77.51</td>
+          <td class="py-2 px-3 text-right font-mono">82.29</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">79.90</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-3133</td>
+          <td class="py-2 px-3 text-slate-800">AMASAN, HONEY JANE VICENTE</td>
+          <td class="py-2 px-3 text-right font-mono">76.37</td>
+          <td class="py-2 px-3 text-right font-mono">74.81</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">75.59</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-0430</td>
+          <td class="py-2 px-3 text-slate-800">AQUE, FRANCHESKA PEDRIÑA</td>
+          <td class="py-2 px-3 text-right font-mono">75.66</td>
+          <td class="py-2 px-3 text-right font-mono">85.09</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">80.38</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-3144</td>
+          <td class="py-2 px-3 text-slate-800">BAUTISTA, KZARINA LENICE SICAT</td>
+          <td class="py-2 px-3 text-right font-mono">75.83</td>
+          <td class="py-2 px-3 text-right font-mono">86.95</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">81.39</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-0431</td>
+          <td class="py-2 px-3 text-slate-800">BURCE, ANGEL OLEA</td>
+          <td class="py-2 px-3 text-right font-mono">82.12</td>
+          <td class="py-2 px-3 text-right font-mono">91.75</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">86.94</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-0466</td>
+          <td class="py-2 px-3 text-slate-800">CAMPOMANES, JENELYN -</td>
+          <td class="py-2 px-3 text-right font-mono">84.68</td>
+          <td class="py-2 px-3 text-right font-mono">92.30</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">88.49</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-3315</td>
+          <td class="py-2 px-3 text-slate-800">CASTAÑEDA, JEANNE CLAUR</td>
+          <td class="py-2 px-3 text-right font-mono">80.29</td>
+          <td class="py-2 px-3 text-right font-mono">84.98</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">82.63</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-3269</td>
+          <td class="py-2 px-3 text-slate-800">CATANDIJAN, ZANIAH SHEEN ANCHETA</td>
+          <td class="py-2 px-3 text-right font-mono">75.38</td>
+          <td class="py-2 px-3 text-right font-mono">74.97</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">75.18</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-0445</td>
+          <td class="py-2 px-3 text-slate-800">CAYABYAB, LARA JASMIN GARCIA</td>
+          <td class="py-2 px-3 text-right font-mono">78.55</td>
+          <td class="py-2 px-3 text-right font-mono">85.77</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">82.16</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-0470</td>
+          <td class="py-2 px-3 text-slate-800">CHAVEZ, SAINT REYLYN ROA</td>
+          <td class="py-2 px-3 text-right font-mono">81.68</td>
+          <td class="py-2 px-3 text-right font-mono">91.96</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">86.82</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-0420</td>
+          <td class="py-2 px-3 text-slate-800">CUELLO, JADIELYN MAESTRE</td>
+          <td class="py-2 px-3 text-right font-mono">86.85</td>
+          <td class="py-2 px-3 text-right font-mono">94.04</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">90.44</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-3308</td>
+          <td class="py-2 px-3 text-slate-800">CURIBANG, ASHLEY-JEAN CALACCAG</td>
+          <td class="py-2 px-3 text-right font-mono">81.60</td>
+          <td class="py-2 px-3 text-right font-mono">86.24</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">83.92</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-3195</td>
+          <td class="py-2 px-3 text-slate-800">DE LA VEGA, JERAIZAH NADINE CARIÑO</td>
+          <td class="py-2 px-3 text-right font-mono">75.51</td>
+          <td class="py-2 px-3 text-right font-mono">88.60</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">82.05</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-0459</td>
+          <td class="py-2 px-3 text-slate-800">DELINO, YESHA THYFFANIE BATACANDO</td>
+          <td class="py-2 px-3 text-right font-mono">82.55</td>
+          <td class="py-2 px-3 text-right font-mono">88.88</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">85.72</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-0515</td>
+          <td class="py-2 px-3 text-slate-800">ESTROPE, MAYONIE JOHANN SANTOS</td>
+          <td class="py-2 px-3 text-right font-mono">76.29</td>
+          <td class="py-2 px-3 text-right font-mono">87.36</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">81.83</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-3252</td>
+          <td class="py-2 px-3 text-slate-800">GABRES, PRINCESS JASMINE DELOS SANTOS</td>
+          <td class="py-2 px-3 text-right font-mono">74.85</td>
+          <td class="py-2 px-3 text-right font-mono">87.65</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">81.25</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-3323</td>
+          <td class="py-2 px-3 text-slate-800">GONZALES, REIGN ANNE TORRES</td>
+          <td class="py-2 px-3 text-right font-mono">53.85</td>
+          <td class="py-2 px-3 text-right font-mono">40.00</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">46.92</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-3325</td>
+          <td class="py-2 px-3 text-slate-800">LAGRIMAS, PAULO DARILAG</td>
+          <td class="py-2 px-3 text-right font-mono">81.08</td>
+          <td class="py-2 px-3 text-right font-mono">89.38</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">85.23</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-0450</td>
+          <td class="py-2 px-3 text-slate-800">LIM, JADEIA DENISABEL RIVERA</td>
+          <td class="py-2 px-3 text-right font-mono">83.48</td>
+          <td class="py-2 px-3 text-right font-mono">91.40</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">87.44</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-3354</td>
+          <td class="py-2 px-3 text-slate-800">MALLARI, JENNYCA BALUYUT</td>
+          <td class="py-2 px-3 text-right font-mono">73.85</td>
+          <td class="py-2 px-3 text-right font-mono">87.64</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">80.74</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-2999</td>
+          <td class="py-2 px-3 text-slate-800">MANDAWE, PRINCESS ANN CELESTINO</td>
+          <td class="py-2 px-3 text-right font-mono">80.08</td>
+          <td class="py-2 px-3 text-right font-mono">89.27</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">84.67</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-2799</td>
+          <td class="py-2 px-3 text-slate-800">MEPIEZA, ATASHA ZYRELLE SAEL</td>
+          <td class="py-2 px-3 text-right font-mono">79.83</td>
+          <td class="py-2 px-3 text-right font-mono">83.69</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">81.76</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-0446</td>
+          <td class="py-2 px-3 text-slate-800">MORENO, ALYSSA DIANNE ENTREDICHO</td>
+          <td class="py-2 px-3 text-right font-mono">83.92</td>
+          <td class="py-2 px-3 text-right font-mono">90.70</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">87.31</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-0475</td>
+          <td class="py-2 px-3 text-slate-800">NAVALTA, JENNYLYN DELICIAS</td>
+          <td class="py-2 px-3 text-right font-mono">77.25</td>
+          <td class="py-2 px-3 text-right font-mono">89.98</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">83.61</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-rose-600 font-bold">MISSING ID</td>
+          <td class="py-2 px-3 text-slate-800">PALACPAC, JEANLYN ANNE</td>
+          <td class="py-2 px-3 text-right font-mono">79.02</td>
+          <td class="py-2 px-3 text-right font-mono">88.01</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">83.51</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-0474</td>
+          <td class="py-2 px-3 text-slate-800">POSA, ESHA MAE COMBRAS</td>
+          <td class="py-2 px-3 text-right font-mono">76.63</td>
+          <td class="py-2 px-3 text-right font-mono">86.36</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">81.50</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-0488</td>
+          <td class="py-2 px-3 text-slate-800">REODAVA, CHRIS ANNE NATIVIDAD</td>
+          <td class="py-2 px-3 text-right font-mono">79.22</td>
+          <td class="py-2 px-3 text-right font-mono">84.47</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">81.84</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-0643</td>
+          <td class="py-2 px-3 text-slate-800">ROMERO, KYLA ABIGAEL PASCUAL</td>
+          <td class="py-2 px-3 text-right font-mono">85.58</td>
+          <td class="py-2 px-3 text-right font-mono">94.02</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">89.80</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-3314</td>
+          <td class="py-2 px-3 text-slate-800">ROS, PATRICK KEVIN BANIEL</td>
+          <td class="py-2 px-3 text-right font-mono">74.65</td>
+          <td class="py-2 px-3 text-right font-mono">85.29</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">79.97</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-0461</td>
+          <td class="py-2 px-3 text-slate-800">ROXAS, NICOLE ANNE MADRID</td>
+          <td class="py-2 px-3 text-right font-mono">90.83</td>
+          <td class="py-2 px-3 text-right font-mono">95.24</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">93.03</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-0432</td>
+          <td class="py-2 px-3 text-slate-800">SARMIENTO, DENISSE ANNE BALESTA</td>
+          <td class="py-2 px-3 text-right font-mono">82.94</td>
+          <td class="py-2 px-3 text-right font-mono">87.79</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">85.36</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-0426</td>
+          <td class="py-2 px-3 text-slate-800">SARMIENTO, SHAIRA LUZ NIMO</td>
+          <td class="py-2 px-3 text-right font-mono">82.22</td>
+          <td class="py-2 px-3 text-right font-mono">90.00</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">86.11</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-0455</td>
+          <td class="py-2 px-3 text-slate-800">SOLEE, CRISTINE GUANGCO</td>
+          <td class="py-2 px-3 text-right font-mono">78.37</td>
+          <td class="py-2 px-3 text-right font-mono">87.41</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">82.89</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-3147</td>
+          <td class="py-2 px-3 text-slate-800">STA. TERESA, AUTUMN MOLLANEDA</td>
+          <td class="py-2 px-3 text-right font-mono">78.15</td>
+          <td class="py-2 px-3 text-right font-mono">86.33</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">82.24</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-0390</td>
+          <td class="py-2 px-3 text-slate-800">SUMPO, JULIA NICOLE OPRECINA</td>
+          <td class="py-2 px-3 text-right font-mono">84.32</td>
+          <td class="py-2 px-3 text-right font-mono">88.72</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">86.52</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-0437</td>
+          <td class="py-2 px-3 text-slate-800">TROYO, E-JAY SALVADOR</td>
+          <td class="py-2 px-3 text-right font-mono">87.71</td>
+          <td class="py-2 px-3 text-right font-mono">92.02</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">89.86</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-3143</td>
+          <td class="py-2 px-3 text-slate-800">TROYO, JHASPER NEO PADILLA</td>
+          <td class="py-2 px-3 text-right font-mono">77.95</td>
+          <td class="py-2 px-3 text-right font-mono">72.89</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">75.42</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-0464</td>
+          <td class="py-2 px-3 text-slate-800">VARGAS, FRECY-AN ROSARIO</td>
+          <td class="py-2 px-3 text-right font-mono">85.72</td>
+          <td class="py-2 px-3 text-right font-mono">41.20</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">63.46</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-0436</td>
+          <td class="py-2 px-3 text-slate-800">VILLAFLOR, MA. ANGELICA TORIBIO</td>
+          <td class="py-2 px-3 text-right font-mono">72.00</td>
+          <td class="py-2 px-3 text-right font-mono">85.04</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">78.52</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-0457</td>
+          <td class="py-2 px-3 text-slate-800">VILLARES, JERRY BELLE MEMBREBE</td>
+          <td class="py-2 px-3 text-right font-mono">84.20</td>
+          <td class="py-2 px-3 text-right font-mono">90.22</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">87.21</td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">ECED1-3</td>
+          <td class="py-2 px-3 font-mono text-slate-900">26-0489</td>
+          <td class="py-2 px-3 text-slate-800">WATIWAT, JAMELLE EDUARD MANABO</td>
+          <td class="py-2 px-3 text-right font-mono">89.23</td>
+          <td class="py-2 px-3 text-right font-mono">93.36</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">91.29</td>
+        </tr>
+      </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIN Modal -->
+  <div id="pinModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="text-lg font-bold text-slate-900">Enter Teacher PIN</h3>
+      <p class="text-xs text-slate-500 mt-1">Default PIN is <code class="bg-slate-100 px-1 rounded">1234</code></p>
+      <input type="password" id="pinPromptInput" placeholder="••••" onkeydown="if(event.key==='Enter') verifyPin()" class="w-full mt-4 px-4 py-2.5 rounded-xl border border-slate-300 text-center font-mono text-lg tracking-widest focus:outline-none focus:ring-2 focus:ring-indigo-500">
+      <p id="pinError" class="hidden text-xs text-rose-600 font-medium mt-2">Incorrect PIN. Please try again.</p>
+      <div class="mt-5 flex gap-2">
+        <button onclick="closePinModal()" class="flex-1 py-2 rounded-lg border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50">Cancel</button>
+        <button onclick="verifyPin()" class="flex-1 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Embedded dataset placeholder (populated automatically when exported)
+    const EMBEDDED_PAYLOAD_B64 = "eyJzZWN0aW9ucyI6eyJTQ0kyLTEiOnsibmFtZSI6IkJTRUQgU0NJRU5DRSAyLTEiLCJjb3Vyc2UiOiJFRFVDNTogQVNTRVNTTUVOVCBJTiBMRUFSTklORyIsIm10Ijp7IndvIjp7ImxhYmVscyI6WyJRdWl6IDEiLCJRdWl6IDIiXSwibWF4ZXMiOlsxMCwxMF0sIm1heFRvdCI6MjB9LCJwYiI6eyJsYWJlbHMiOlsiQXNzZXNzbWVudCIsIlVucGFja2luZyBMQ3MiLCJUT1MiXSwibWF4ZXMiOlsyMCwzMCwyMF0sIm1heFRvdCI6NzB9LCJleE1heCI6NjB9LCJmdCI6eyJhcyI6eyJsYWJlbHMiOlsiRGVzY3JpcHRpdmUgU3RhdCIsIkFzeW5jaCBUYXNrIl0sIm1heGVzIjpbNDAsNzVdLCJtYXhUb3QiOjExNX0sInN5Ijp7ImxhYmVscyI6WyJTaW11bGF0aW9uIiwiQXR0IiwiUGFydGljaXBhdGlvbiJdLCJtYXhlcyI6WzMwLDIwLDIwXSwibWF4VG90Ijo3MH0sImV4TWF4Ijo2MH19LCJTQ0kyLTIiOnsibmFtZSI6IkJTRUQgU0NJRU5DRSAyLTIiLCJjb3Vyc2UiOiJFRFVDNTogQVNTRVNTTUVOVCBJTiBMRUFSTklORyAxIiwibXQiOnsid28iOnsibGFiZWxzIjpbIlF1aXogMSIsIlF1aXogMiJdLCJtYXhlcyI6WzEwLDEwXSwibWF4VG90IjoyMH0sInBiIjp7ImxhYmVscyI6WyJBc3Nlc3NtZW50IiwiVW5wYWNraW5nIExDcyIsIlRPUyJdLCJtYXhlcyI6WzIwLDMwLDIwXSwibWF4VG90Ijo3MH0sImV4TWF4Ijo2MH0sImZ0Ijp7ImFzIjp7ImxhYmVscyI6WyJEZXNjcmlwdGl2ZSBTdGF0IiwiQXN5bmNoIFRhc2siXSwibWF4ZXMiOlszNCw3NV0sIm1heFRvdCI6MTA5fSwic3kiOnsibGFiZWxzIjpbIlNpbXVsYXRpb24iLCJBdHQiLCJQYXJ0aWNpcGF0aW9uIl0sIm1heGVzIjpbMzAsMjAsMjBdLCJtYXhUb3QiOjcwfSwiZXhNYXgiOjYwfX0sIkVDRUQxLTMiOnsibmFtZSI6IkJFQ0VEIDEtMyIsImNvdXJzZSI6IkVEVUMyOiBUSEUgVEVBQ0hJTkcgUFJPRkVTU0lPTiIsIm10Ijp7IndvIjp7ImxhYmVscyI6WyJRdWl6IDEiLCJRdWl6IDIiLCJRdWl6IDMiXSwibWF4ZXMiOlsxMCwxMiwxN10sIm1heFRvdCI6Mzl9LCJwYiI6eyJsYWJlbHMiOlsiUHJlc2VudGF0aW9uIDEiLCJQcmVzZW50YXRpb24gMiJdLCJtYXhlcyI6WzMwLDYwXSwibWF4VG90Ijo5MH0sImV4TWF4Ijo2MH0sImZ0Ijp7ImFzIjp7ImxhYmVscyI6WyJBUXVpeiAxIiwiQXF1aXogMiIsIk9MUTEiLCJPTFEyIiwiT0xRMyIsIk9MUTQiXSwibWF4ZXMiOlsxNSwxMiwyMCwzNSwzNSwyOF0sIm1heFRvdCI6MTQ1fSwic3kiOnsibGFiZWxzIjpbIlByZXNlbnRhdGlvbiIsIlNpbXVsYXRpb24iLCJDUCJdLCJtYXhlcyI6WzEwMCwzMCwyMF0sIm1heFRvdCI6MTUwfSwiZXhNYXgiOjYwfX19LCJzdHVkZW50cyI6W3siaWQiOiIyNS0wMDYwIiwibmFtZSI6IkFCSUEsIENIUklTVElORSBKQU5FIE1FU1RJTyIsInNlYyI6IlNDSTItMSIsIm10ZyI6OTUuMTcsImZ0ZyI6OTMuNzcsImZnIjo5NC40NywibXQiOnsid28iOltbOCwxMF0sMTgsOTQsMjguMl0sInBiIjpbWzIwLDI2LDIwXSw2Niw5Ni41NywyOC45N10sImV4IjpbNTUsOTUsMzhdLCJnIjo5NS4xN30sImZ0Ijp7ImFzIjpbWzIwLDcyXSw5Miw4OCwyNi40XSwic3kiOltbMzAsMjAsMTZdLDY2LDk2LjU3LDI4Ljk3XSwiZXgiOls1Niw5NiwzOC40XSwiZyI6OTMuNzd9fSx7ImlkIjoiMjUtMDA2NCIsIm5hbWUiOiJBTUFET1IsIEVaUkEgTUlLQUVMQSBTQU5USUxMQU4iLCJzZWMiOiJTQ0kyLTEiLCJtdGciOjkyLjE3LCJmdGciOjkxLjM5LCJmZyI6OTEuNzgsIm10Ijp7IndvIjpbWzEwLDEwXSwyMCwxMDAsMzBdLCJwYiI6W1syMCwyNiwyMF0sNjYsOTYuNTcsMjguOTddLCJleCI6WzQzLDgzLDMzLjJdLCJnIjo5Mi4xN30sImZ0Ijp7ImFzIjpbWzM0LDU3XSw5MSw4Ny40OCwyNi4yNF0sInN5IjpbWzMwLDE4LDE0XSw2Miw5My4xNCwyNy45NF0sImV4IjpbNTMsOTMsMzcuMl0sImciOjkxLjM5fX0seyJpZCI6IjI1LTAwNTMiLCJuYW1lIjoiQU5RVUlMTywgQ0hBUk1FTExFIExVQ0JBTiIsInNlYyI6IlNDSTItMSIsIm10ZyI6OTMuMjMsImZ0ZyI6ODcuMTQsImZnIjo5MC4xOSwibXQiOnsid28iOltbMTAsMTBdLDIwLDEwMCwzMF0sInBiIjpbWzIwLDI3LDIwXSw2Nyw5Ny40MywyOS4yM10sImV4IjpbNDUsODUsMzRdLCJnIjo5My4yM30sImZ0Ijp7ImFzIjpbWzUsNjJdLDY3LDc0Ljk2LDIyLjQ5XSwic3kiOltbMzAsMTcsMTBdLDU3LDg4Ljg2LDI2LjY2XSwiZXgiOls1NSw5NSwzOF0sImciOjg3LjE0fX0seyJpZCI6IjI1LTAwNjkiLCJuYW1lIjoiQVNFSk8sIEhBTk5BIFZFUkEiLCJzZWMiOiJTQ0kyLTEiLCJtdGciOjkyLjYzLCJmdGciOjkxLjA4LCJmZyI6OTEuODUsIm10Ijp7IndvIjpbWzksOV0sMTgsOTQsMjguMl0sInBiIjpbWzIwLDI3LDIwXSw2Nyw5Ny40MywyOS4yM10sImV4IjpbNDgsODgsMzUuMl0sImciOjkyLjYzfSwiZnQiOnsiYXMiOltbMTMsNjhdLDgxLDgyLjI2LDI0LjY4XSwic3kiOltbMzAsMjAsMjBdLDcwLDEwMCwzMF0sImV4IjpbNTEsOTEsMzYuNF0sImciOjkxLjA4fX0seyJpZCI6IjI1LTAxMjEiLCJuYW1lIjoiQVlFUkFTLCBDSFJJU1RBTFlOIE5BVElWSURBRCIsInNlYyI6IlNDSTItMSIsIm10ZyI6OTMuMTMsImZ0ZyI6OTMuMTQsImZnIjo5My4xNCwibXQiOnsid28iOltbMTAsOV0sMTksOTcsMjkuMV0sInBiIjpbWzIwLDI3LDIwXSw2Nyw5Ny40MywyOS4yM10sImV4IjpbNDcsODcsMzQuOF0sImciOjkzLjEzfSwiZnQiOnsiYXMiOltbMjgsNjZdLDk0LDg5LjA0LDI2LjcxXSwic3kiOltbMzAsMTcsMjBdLDY3LDk3LjQzLDI5LjIzXSwiZXgiOls1Myw5MywzNy4yXSwiZyI6OTMuMTR9fSx7ImlkIjoiMjUtMDIxMyIsIm5hbWUiOiJCQUxDRSwgUkFDSEVMIEFOTiBCVVJJTkFHQSIsInNlYyI6IlNDSTItMSIsIm10ZyI6ODQuNTcsImZ0ZyI6ODkuODEsImZnIjo4Ny4xOSwibXQiOnsid28iOltbOCxudWxsXSw4LDY0LDE5LjJdLCJwYiI6W1syMCwyNiwyMF0sNjYsOTYuNTcsMjguOTddLCJleCI6WzUxLDkxLDM2LjRdLCJnIjo4NC41N30sImZ0Ijp7ImFzIjpbWzksNjFdLDcwLDc2LjUyLDIyLjk2XSwic3kiOltbMzAsMjAsMTRdLDY0LDk0Ljg2LDI4LjQ2XSwiZXgiOls1Niw5NiwzOC40XSwiZyI6ODkuODF9fSx7ImlkIjoiMjUtMDEwNSIsIm5hbWUiOiJCQU5EQUxBLCBLUllTVEVMTEUgQkxBTkNFIFJVRklOTyIsInNlYyI6IlNDSTItMSIsIm10ZyI6ODcuNjcsImZ0ZyI6ODkuNDQsImZnIjo4OC41NSwibXQiOnsid28iOltbOSwxMF0sMTksOTcsMjkuMV0sInBiIjpbWzIwLDI2LDIwXSw2Niw5Ni41NywyOC45N10sImV4IjpbMzQsNzQsMjkuNl0sImciOjg3LjY3fSwiZnQiOnsiYXMiOltbMzEsNjhdLDk5LDkxLjY1LDI3LjVdLCJzeSI6W1szMCwyMCwxMl0sNjIsOTMuMTQsMjcuOTRdLCJleCI6WzQ1LDg1LDM0XSwiZyI6ODkuNDR9fSx7ImlkIjoiMjUtMDA0NSIsIm5hbWUiOiJCQVVUSVNUQSwgQURBIENIUklTVElORSBGQUxMT1JJTkEiLCJzZWMiOiJTQ0kyLTEiLCJtdGciOjg1LjMzLCJmdGciOjgyLjcyLCJmZyI6ODQuMDIsIm10Ijp7IndvIjpbWzUsOF0sMTMsNzksMjMuN10sInBiIjpbWzIwLDI3LDIwXSw2Nyw5Ny40MywyOS4yM10sImV4IjpbNDEsODEsMzIuNF0sImciOjg1LjMzfSwiZnQiOnsiYXMiOltbNSw1Nl0sNjEsNzEuODMsMjEuNTVdLCJzeSI6W1szMCwxOSwxMF0sNTksOTAuNTcsMjcuMTddLCJleCI6WzQ1LDg1LDM0XSwiZyI6ODIuNzJ9fSx7ImlkIjoiMjUtMDA3OSIsIm5hbWUiOiJCT1JCRSwgTEhFQU5ORSBLWUxBIFBJTkVEQSIsInNlYyI6IlNDSTItMSIsIm10ZyI6ODcuNiwiZnRnIjo3NS42OSwiZmciOjgxLjY1LCJtdCI6eyJ3byI6W1s4LDEwXSwxOCw5NCwyOC4yXSwicGIiOltbMjAsMjQsMTldLDYzLDk0LDI4LjJdLCJleCI6WzM4LDc4LDMxLjJdLCJnIjo4Ny42fSwiZnQiOnsiYXMiOltbbnVsbCwzMl0sMzIsNTYuNywxNy4wMV0sInN5IjpbWzMwLDE0LDEwXSw1NCw4Ni4yOSwyNS44OV0sImV4IjpbNDIsODIsMzIuOF0sImciOjc1LjY5fX0seyJpZCI6IjI1LTAwOTEiLCJuYW1lIjoiQ0FCQU5BLCBLRU5ORVRIIFBFTElOR0FOIiwic2VjIjoiU0NJMi0xIiwibXRnIjo5My4wMSwiZnRnIjo5MS4xMiwiZmciOjkyLjA3LCJtdCI6eyJ3byI6W1s5LDEwXSwxOSw5NywyOS4xXSwicGIiOltbMjAsMjUsMjBdLDY1LDk1LjcxLDI4LjcxXSwiZXgiOls0OCw4OCwzNS4yXSwiZyI6OTMuMDF9LCJmdCI6eyJhcyI6W1sxMiw3MF0sODIsODIuNzgsMjQuODNdLCJzeSI6W1szMCwxOCwyMF0sNjgsOTguMjksMjkuNDldLCJleCI6WzUyLDkyLDM2LjhdLCJnIjo5MS4xMn19LHsiaWQiOiIyNS0wMTUwIiwibmFtZSI6IkNBUklBUywgUllDSEVMRSBTT0xBUyIsInNlYyI6IlNDSTItMSIsIm10ZyI6ODcuOTYsImZ0ZyI6ODcuMzEsImZnIjo4Ny42MywibXQiOnsid28iOltbOCw3XSwxNSw4NSwyNS41XSwicGIiOltbMjAsMjcsMTddLDY0LDk0Ljg2LDI4LjQ2XSwiZXgiOls0NSw4NSwzNF0sImciOjg3Ljk2fSwiZnQiOnsiYXMiOltbMjksNjddLDk2LDkwLjA5LDI3LjAzXSwic3kiOltbMzAsMTIsMTJdLDU0LDg2LjI5LDI1Ljg5XSwiZXgiOls0Niw4NiwzNC40XSwiZyI6ODcuMzF9fSx7ImlkIjoiMjUtMDA1OSIsIm5hbWUiOiJDSEFWRVosIFJPR0VMSU8sIEpSLiBEQUNVU0NVUyIsInNlYyI6IlNDSTItMSIsIm10ZyI6NzQuODMsImZ0ZyI6OTAuNTMsImZnIjo4Mi42OCwibXQiOnsid28iOltbbnVsbCxudWxsXSwwLDQwLDEyXSwicGIiOltbMjAsMjcsMjBdLDY3LDk3LjQzLDI5LjIzXSwiZXgiOls0NCw4NCwzMy42XSwiZyI6NzQuODN9LCJmdCI6eyJhcyI6W1syMyw2Nl0sODksODYuNDMsMjUuOTNdLCJzeSI6W1szMCwxNSwxOF0sNjMsOTQsMjguMl0sImV4IjpbNTEsOTEsMzYuNF0sImciOjkwLjUzfX0seyJpZCI6IjI1LTAwNDAiLCJuYW1lIjoiREUgR1VaTUFOLCBLSU5HIFBFVEVSIE5Vw5FFWiIsInNlYyI6IlNDSTItMSIsIm10ZyI6ODAuNiwiZnRnIjo5MS45NywiZmciOjg2LjI5LCJtdCI6eyJ3byI6W1s1LDddLDEyLDc2LDIyLjhdLCJwYiI6W1syMCwyNCwxOV0sNjMsOTQsMjguMl0sImV4IjpbMzQsNzQsMjkuNl0sImciOjgwLjZ9LCJmdCI6eyJhcyI6W1syOSw2MV0sOTAsODYuOTYsMjYuMDldLCJzeSI6W1szMCwyMCwxOF0sNjgsOTguMjksMjkuNDldLCJleCI6WzUxLDkxLDM2LjRdLCJnIjo5MS45N319LHsiaWQiOiIyNS0wMTAxIiwibmFtZSI6IkRFTCBST1NBUklPLCBDQU1JTExFIEJMQU5DQUZMT1IiLCJzZWMiOiJTQ0kyLTEiLCJtdGciOjk0LjEzLCJmdGciOjg3Ljk3LCJmZyI6OTEuMDUsIm10Ijp7IndvIjpbWzksOF0sMTcsOTEsMjcuM10sInBiIjpbWzIwLDI3LDIwXSw2Nyw5Ny40MywyOS4yM10sImV4IjpbNTQsOTQsMzcuNl0sImciOjk0LjEzfSwiZnQiOnsiYXMiOltbOSw2Ml0sNzEsNzcuMDQsMjMuMTFdLCJzeSI6W1szMCwxNywxN10sNjQsOTQuODYsMjguNDZdLCJleCI6WzUxLDkxLDM2LjRdLCJnIjo4Ny45N319LHsiaWQiOiIyNS0wMDk5IiwibmFtZSI6IkRFTkktQVksIEFOR0VMIC0iLCJzZWMiOiJTQ0kyLTEiLCJtdGciOjc2Ljc3LCJmdGciOjgyLjEyLCJmZyI6NzkuNDQsIm10Ijp7IndvIjpbWzEwLG51bGxdLDEwLDcwLDIxXSwicGIiOltbMjAsMjYsMjBdLDY2LDk2LjU3LDI4Ljk3XSwiZXgiOlsyNyw2NywyNi44XSwiZyI6NzYuNzd9LCJmdCI6eyJhcyI6W1sxNCw1MV0sNjUsNzMuOTEsMjIuMTddLCJzeSI6W1szMCwxNSwxN10sNjIsOTMuMTQsMjcuOTRdLCJleCI6WzQwLDgwLDMyXSwiZyI6ODIuMTJ9fSx7ImlkIjoiMjUtMDA3NCIsIm5hbWUiOiJFU1RSRUxMQSwgS1JJU1RJTkUgTE9SQUlORSBCVVNUQU1BTlRFIiwic2VjIjoiU0NJMi0xIiwibXRnIjo4OS43MSwiZnRnIjo4Ny42OCwiZmciOjg4LjcsIm10Ijp7IndvIjpbWzEwLDhdLDE4LDk0LDI4LjJdLCJwYiI6W1syMCwyNSwyMF0sNjUsOTUuNzEsMjguNzFdLCJleCI6WzQyLDgyLDMyLjhdLCJnIjo4OS43MX0sImZ0Ijp7ImFzIjpbWzksNjZdLDc1LDc5LjEzLDIzLjc0XSwic3kiOltbMzAsMTgsMTRdLDYyLDkzLjE0LDI3Ljk0XSwiZXgiOls1MCw5MCwzNl0sImciOjg3LjY4fX0seyJpZCI6IjI1LTAwNzciLCJuYW1lIjoiRkxPUkVTLCBSRVlNQVJLIExBTlpBUk9URSIsInNlYyI6IlNDSTItMSIsIm10ZyI6ODIsImZ0ZyI6ODUuNiwiZmciOjgzLjgsIm10Ijp7IndvIjpbWzcsN10sMTQsODIsMjQuNl0sInBiIjpbWzIwLDI0LDE5XSw2Myw5NCwyOC4yXSwiZXgiOlszMyw3MywyOS4yXSwiZyI6ODJ9LCJmdCI6eyJhcyI6W1s5LDYyXSw3MSw3Ny4wNCwyMy4xMV0sInN5IjpbWzMwLDE5LDEyXSw2MSw5Mi4yOSwyNy42OV0sImV4IjpbNDcsODcsMzQuOF0sImciOjg1LjZ9fSx7ImlkIjoiMjUtMDA3OCIsIm5hbWUiOiJHQUJSSUVMLCBQUklOQ0VTUyBTVEVGSEFJTkUgU0FOVElaTyIsInNlYyI6IlNDSTItMSIsIm10ZyI6OTAuMDcsImZ0ZyI6ODcuOTEsImZnIjo4OC45OSwibXQiOnsid28iOltbMTAsOV0sMTksOTcsMjkuMV0sInBiIjpbWzIwLDI2LDIwXSw2Niw5Ni41NywyOC45N10sImV4IjpbNDAsODAsMzJdLCJnIjo5MC4wN30sImZ0Ijp7ImFzIjpbWzIwLDQ5XSw2OSw3NiwyMi44XSwic3kiOltbMzAsMTgsMTddLDY1LDk1LjcxLDI4LjcxXSwiZXgiOls1MSw5MSwzNi40XSwiZyI6ODcuOTF9fSx7ImlkIjoiMjUtMDEyNSIsIm5hbWUiOiJHT0RPWSwgQUJCWSBHQUlMIC0iLCJzZWMiOiJTQ0kyLTEiLCJtdGciOjkwLjAzLCJmdGciOjg4Ljc0LCJmZyI6ODkuMzgsIm10Ijp7IndvIjpbWzEwLDEwXSwyMCwxMDAsMzBdLCJwYiI6W1syMCwyNywyMF0sNjcsOTcuNDMsMjkuMjNdLCJleCI6WzM3LDc3LDMwLjhdLCJnIjo5MC4wM30sImZ0Ijp7ImFzIjpbWzI2LDcwXSw5Niw5MC4wOSwyNy4wM10sInN5IjpbWzMwLDE2LDEyXSw1OCw4OS43MSwyNi45MV0sImV4IjpbNDcsODcsMzQuOF0sImciOjg4Ljc0fX0seyJpZCI6IjI1LTAxODUiLCJuYW1lIjoiSEFMQ09OLCBSQU0gQ0hSSVNUQU4gQlVMQU4iLCJzZWMiOiJTQ0kyLTEiLCJtdGciOjk3LjM3LCJmdGciOjk2LjY1LCJmZyI6OTcuMDEsIm10Ijp7IndvIjpbWzEwLDEwXSwyMCwxMDAsMzBdLCJwYiI6W1syMCwyNiwyMF0sNjYsOTYuNTcsMjguOTddLCJleCI6WzU2LDk2LDM4LjRdLCJnIjo5Ny4zN30sImZ0Ijp7ImFzIjpbWzI4LDc0XSwxMDIsOTMuMjIsMjcuOTddLCJzeSI6W1szMCwxOCwyMF0sNjgsOTguMjksMjkuNDldLCJleCI6WzU4LDk4LDM5LjJdLCJnIjo5Ni42NX19LHsiaWQiOiIyNS0wMDk1IiwibmFtZSI6IkhBWUFHQU4sIE5PRU1JIFJBQkFHTyIsInNlYyI6IlNDSTItMSIsIm10ZyI6OTEuNzcsImZ0ZyI6OTUuNiwiZmciOjkzLjY5LCJtdCI6eyJ3byI6W1sxMCwxMF0sMjAsMTAwLDMwXSwicGIiOltbMjAsMjYsMjBdLDY2LDk2LjU3LDI4Ljk3XSwiZXgiOls0Miw4MiwzMi44XSwiZyI6OTEuNzd9LCJmdCI6eyJhcyI6W1szNCw3M10sMTA3LDk1LjgzLDI4Ljc1XSwic3kiOltbMzAsMjAsMTRdLDY0LDk0Ljg2LDI4LjQ2XSwiZXgiOls1Niw5NiwzOC40XSwiZyI6OTUuNn19LHsiaWQiOiIyNS0wMDkyIiwibmFtZSI6IkhPU0FOQSwgSkVOTklGRVIgLS0tIiwic2VjIjoiU0NJMi0xIiwibXRnIjo4MS41MywiZnRnIjo4Ni43NCwiZmciOjg0LjE0LCJtdCI6eyJ3byI6W1s3LG51bGxdLDcsNjEsMTguM10sInBiIjpbWzIwLDI3LDIwXSw2Nyw5Ny40MywyOS4yM10sImV4IjpbNDUsODUsMzRdLCJnIjo4MS41M30sImZ0Ijp7ImFzIjpbWzUsNjRdLDY5LDc2LDIyLjhdLCJzeSI6W1szMCwxOCwxNF0sNjIsOTMuMTQsMjcuOTRdLCJleCI6WzUwLDkwLDM2XSwiZyI6ODYuNzR9fSx7ImlkIjoiMjUtMDEwMCIsIm5hbWUiOiJNQU5BSEFOLCBTSEFORSBCQVJBVE8iLCJzZWMiOiJTQ0kyLTEiLCJtdGciOjkxLjg2LCJmdGciOjkyLjksImZnIjo5Mi4zOCwibXQiOnsid28iOltbMTAsOF0sMTgsOTQsMjguMl0sInBiIjpbWzIwLDI3LDE3XSw2NCw5NC44NiwyOC40Nl0sImV4IjpbNDgsODgsMzUuMl0sImciOjkxLjg2fSwiZnQiOnsiYXMiOltbMzIsNjddLDk5LDkxLjY1LDI3LjVdLCJzeSI6W1szMCwxOSwxNF0sNjMsOTQsMjguMl0sImV4IjpbNTMsOTMsMzcuMl0sImciOjkyLjl9fSx7ImlkIjoiMjUtMDEzMCIsIm5hbWUiOiJNQU5USUxMQSwgQUxJQUggTUFFIEJFUkdBRE8iLCJzZWMiOiJTQ0kyLTEiLCJtdGciOjk2LjgzLCJmdGciOjk2LjgzLCJmZyI6OTYuODMsIm10Ijp7IndvIjpbWzEwLDEwXSwyMCwxMDAsMzBdLCJwYiI6W1syMCwyNywyMF0sNjcsOTcuNDMsMjkuMjNdLCJleCI6WzU0LDk0LDM3LjZdLCJnIjo5Ni44M30sImZ0Ijp7ImFzIjpbWzM0LDcxXSwxMDUsOTQuNzgsMjguNDNdLCJzeSI6W1szMCwyMCwyMF0sNzAsMTAwLDMwXSwiZXgiOls1Niw5NiwzOC40XSwiZyI6OTYuODN9fSx7ImlkIjoiMjUtMDEwNiIsIm5hbWUiOiJNRURVUkEsIEpBTkEgTUFFIEJSRURFUyIsInNlYyI6IlNDSTItMSIsIm10ZyI6OTQuOTEsImZ0ZyI6OTYuMzQsImZnIjo5NS42MiwibXQiOnsid28iOltbMTAsOF0sMTgsOTQsMjguMl0sInBiIjpbWzIwLDI1LDIwXSw2NSw5NS43MSwyOC43MV0sImV4IjpbNTUsOTUsMzhdLCJnIjo5NC45MX0sImZ0Ijp7ImFzIjpbWzMzLDcxXSwxMDQsOTQuMjYsMjguMjhdLCJzeSI6W1szMCwyMCwxNF0sNjQsOTQuODYsMjguNDZdLCJleCI6WzU5LDk5LDM5LjZdLCJnIjo5Ni4zNH19LHsiaWQiOiIyNS0wMDY1IiwibmFtZSI6Ik1JTExJT04sIEpBTUVFTEFIIEhFSUJCWSBDQVlBR08iLCJzZWMiOiJTQ0kyLTEiLCJtdGciOjkxLjAxLCJmdGciOjkwLjU1LCJmZyI6OTAuNzgsIm10Ijp7IndvIjpbWzksMTBdLDE5LDk3LDI5LjFdLCJwYiI6W1syMCwyNSwyMF0sNjUsOTUuNzEsMjguNzFdLCJleCI6WzQzLDgzLDMzLjJdLCJnIjo5MS4wMX0sImZ0Ijp7ImFzIjpbWzksNjldLDc4LDgwLjcsMjQuMjFdLCJzeSI6W1szMCwxNiwxNl0sNjIsOTMuMTQsMjcuOTRdLCJleCI6WzU2LDk2LDM4LjRdLCJnIjo5MC41NX19LHsiaWQiOiIyNS0wMzcwIiwibmFtZSI6IlBBVEFZQU4sIE1BUlQgREhFTklFTCBHQVRQTyIsInNlYyI6IlNDSTItMSIsIm10ZyI6ODAuNTksImZ0ZyI6ODkuMDUsImZnIjo4NC44MiwibXQiOnsid28iOltbNCw1XSw5LDY3LDIwLjFdLCJwYiI6W1syMCwyNCwxN10sNjEsOTIuMjksMjcuNjldLCJleCI6WzQyLDgyLDMyLjhdLCJnIjo4MC41OX0sImZ0Ijp7ImFzIjpbWzI2LDU3XSw4Myw4My4zLDI0Ljk5XSwic3kiOltbMzAsMTQsMjBdLDY0LDk0Ljg2LDI4LjQ2XSwiZXgiOls0OSw4OSwzNS42XSwiZyI6ODkuMDV9fSx7ImlkIjoiMjUtMDA1OCIsIm5hbWUiOiJQSU5FREEsIFBBVUxJTkUgSk9ZIFJJVkVSTyIsInNlYyI6IlNDSTItMSIsIm10ZyI6ODIuMjcsImZ0ZyI6ODkuNjUsImZnIjo4NS45NiwibXQiOnsid28iOltbMyw2XSw5LDY3LDIwLjFdLCJwYiI6W1syMCwyNiwyMF0sNjYsOTYuNTcsMjguOTddLCJleCI6WzQzLDgzLDMzLjJdLCJnIjo4Mi4yN30sImZ0Ijp7ImFzIjpbWzIxLDY0XSw4NSw4NC4zNSwyNS4zXSwic3kiOltbMzAsMjAsMTJdLDYyLDkzLjE0LDI3Ljk0XSwiZXgiOls1MSw5MSwzNi40XSwiZyI6ODkuNjV9fSx7ImlkIjoiMjUtMDA1NCIsIm5hbWUiOiJSQUJBTkVTLCBNSUNBSCBBTkdFTElORSAtIiwic2VjIjoiU0NJMi0xIiwibXRnIjo4NC4yNywiZnRnIjo3OS43MiwiZmciOjgyLCJtdCI6eyJ3byI6W1s3LDZdLDEzLDc5LDIzLjddLCJwYiI6W1syMCwyNiwyMF0sNjYsOTYuNTcsMjguOTddLCJleCI6WzM5LDc5LDMxLjZdLCJnIjo4NC4yN30sImZ0Ijp7ImFzIjpbWzE2LDIwXSwzNiw1OC43OCwxNy42M10sInN5IjpbWzMwLDEzLDE4XSw2MSw5Mi4yOSwyNy42OV0sImV4IjpbNDYsODYsMzQuNF0sImciOjc5LjcyfX0seyJpZCI6IjI1LTAwNjciLCJuYW1lIjoiUk9ESUwsIEJSWUFOIEpBUlJZTCBTQURBQkEiLCJzZWMiOiJTQ0kyLTEiLCJtdGciOjkyLjYxLCJmdGciOjkzLjUxLCJmZyI6OTMuMDYsIm10Ijp7IndvIjpbWzEwLDldLDE5LDk3LDI5LjFdLCJwYiI6W1syMCwyNSwyMF0sNjUsOTUuNzEsMjguNzFdLCJleCI6WzQ3LDg3LDM0LjhdLCJnIjo5Mi42MX0sImZ0Ijp7ImFzIjpbWzI4LDcwXSw5OCw5MS4xMywyNy4zNF0sInN5IjpbWzMwLDE4LDE4XSw2Niw5Ni41NywyOC45N10sImV4IjpbNTMsOTMsMzcuMl0sImciOjkzLjUxfX0seyJpZCI6IjI1LTAwNzUiLCJuYW1lIjoiUlVMT01BLCBQUklOQ0VTUyBNQVJJTkVMIEZJTlVMSUFSIiwic2VjIjoiU0NJMi0xIiwibXRnIjo5MC40NywiZnRnIjo5My4wNSwiZmciOjkxLjc2LCJtdCI6eyJ3byI6W1s5LDEwXSwxOSw5NywyOS4xXSwicGIiOltbMjAsMjYsMjBdLDY2LDk2LjU3LDI4Ljk3XSwiZXgiOls0MSw4MSwzMi40XSwiZyI6OTAuNDd9LCJmdCI6eyJhcyI6W1szMSw2OV0sMTAwLDkyLjE3LDI3LjY1XSwic3kiOltbMzAsMTksMTRdLDYzLDk0LDI4LjJdLCJleCI6WzUzLDkzLDM3LjJdLCJnIjo5My4wNX19LHsiaWQiOiIyNC0zNzQwIiwibmFtZSI6IlNBTlRPUywgSkVGRiAgQ0xBSVJFTkNFIFBJTlRPIiwic2VjIjoiU0NJMi0xIiwibXRnIjo4Ny44LCJmdGciOjgxLjYzLCJmZyI6ODQuNzIsIm10Ijp7IndvIjpbWzEwLDEwXSwyMCwxMDAsMzBdLCJwYiI6W1syMCwyNiwxN10sNjMsOTQsMjguMl0sImV4IjpbMzQsNzQsMjkuNl0sImciOjg3Ljh9LCJmdCI6eyJhcyI6W1sxLDU4XSw1OSw3MC43OCwyMS4yM10sInN5IjpbWzMwLDE2LDEwXSw1Niw4OCwyNi40XSwiZXgiOls0NSw4NSwzNF0sImciOjgxLjYzfX0seyJpZCI6IjI1LTAwNzYiLCJuYW1lIjoiU0FOVE9TLCBQQU9MTyBWSUxMQU5VRVZBIiwic2VjIjoiU0NJMi0xIiwibXRnIjo5MS44LCJmdGciOjkxLjU1LCJmZyI6OTEuNjcsIm10Ijp7IndvIjpbWzEwLDEwXSwyMCwxMDAsMzBdLCJwYiI6W1syMCwyNCwxOV0sNjMsOTQsMjguMl0sImV4IjpbNDQsODQsMzMuNl0sImciOjkxLjh9LCJmdCI6eyJhcyI6W1syNSw1OV0sODQsODMuODMsMjUuMTVdLCJzeSI6W1szMCwyMCwyMF0sNzAsMTAwLDMwXSwiZXgiOls1MSw5MSwzNi40XSwiZyI6OTEuNTV9fSx7ImlkIjoiMjUtMDA1NyIsIm5hbWUiOiJUQU1PTkRPTkcsIEFSTkVMIEJBUlJVTiIsInNlYyI6IlNDSTItMSIsIm10ZyI6OTcuNzcsImZ0ZyI6OTguMjYsImZnIjo5OC4wMiwibXQiOnsid28iOltbMTAsMTBdLDIwLDEwMCwzMF0sInBiIjpbWzIwLDI2LDIwXSw2Niw5Ni41NywyOC45N10sImV4IjpbNTcsOTcsMzguOF0sImciOjk3Ljc3fSwiZnQiOnsiYXMiOltbMzQsNzVdLDEwOSw5Ni44NywyOS4wNl0sInN5IjpbWzMwLDIwLDIwXSw3MCwxMDAsMzBdLCJleCI6WzU4LDk4LDM5LjJdLCJnIjo5OC4yNn19LHsiaWQiOiIyNS0wMDM5IiwibmFtZSI6IlRFRk9SQSwgR0VSQUxEIERPTkVaQSIsInNlYyI6IlNDSTItMSIsIm10ZyI6OTcuMTEsImZ0ZyI6OTcuMTcsImZnIjo5Ny4xNCwibXQiOnsid28iOltbMTAsMTBdLDIwLDEwMCwzMF0sInBiIjpbWzIwLDI1LDIwXSw2NSw5NS43MSwyOC43MV0sImV4IjpbNTYsOTYsMzguNF0sImciOjk3LjExfSwiZnQiOnsiYXMiOltbMzAsNzJdLDEwMiw5My4yMiwyNy45N10sInN5IjpbWzMwLDIwLDIwXSw3MCwxMDAsMzBdLCJleCI6WzU4LDk4LDM5LjJdLCJnIjo5Ny4xN319LHsiaWQiOiIyNS0wMDQxIiwibmFtZSI6IlRFUEFDRSwgSk9ITiBaRU4gTlVFTEFOIiwic2VjIjoiU0NJMi0xIiwibXRnIjo5MC44LCJmdGciOjg5Ljg1LCJmZyI6OTAuMzIsIm10Ijp7IndvIjpbWzksOV0sMTgsOTQsMjguMl0sInBiIjpbWzIwLDI0LDE5XSw2Myw5NCwyOC4yXSwiZXgiOls0Niw4NiwzNC40XSwiZyI6OTAuOH0sImZ0Ijp7ImFzIjpbWzIzLDYwXSw4Myw4My4zLDI0Ljk5XSwic3kiOltbMzAsMjAsMTRdLDY0LDk0Ljg2LDI4LjQ2XSwiZXgiOls1MSw5MSwzNi40XSwiZyI6ODkuODV9fSx7ImlkIjoiMjUtMDEwMiIsIm5hbWUiOiJWRVJBTk8sIFNPRklBIEdSQUNFIFBBUkFHQVMiLCJzZWMiOiJTQ0kyLTEiLCJtdGciOjg5LjAzLCJmdGciOjg2LjMxLCJmZyI6ODcuNjcsIm10Ijp7IndvIjpbWzksOV0sMTgsOTQsMjguMl0sInBiIjpbWzIwLDI3LDIwXSw2Nyw5Ny40MywyOS4yM10sImV4IjpbMzksNzksMzEuNl0sImciOjg5LjAzfSwiZnQiOnsiYXMiOltbOSw2OF0sNzcsODAuMTcsMjQuMDVdLCJzeSI6W1szMCwxNSwxMl0sNTcsODguODYsMjYuNjZdLCJleCI6WzQ5LDg5LDM1LjZdLCJnIjo4Ni4zMX19LHsiaWQiOiIyNS0wMTI5IiwibmFtZSI6IkFMVkFSTywgUkhFQSBDTEFJUkUgUlVJWiIsInNlYyI6IlNDSTItMiIsIm10ZyI6OTEuNCwiZnRnIjo3OS4zNCwiZmciOjg1LjM3LCJtdCI6eyJ3byI6W1sxMCwxMF0sMjAsMTAwLDMwXSwicGIiOltbMjAsMjYsMTddLDYzLDk0LDI4LjJdLCJleCI6WzQzLDgzLDMzLjJdLCJnIjo5MS40fSwiZnQiOnsiYXMiOltbMjcsbnVsbF0sMjcsNTQuODYsMTYuNDZdLCJzeSI6W1szMCwxNywxNF0sNjEsOTIuMjksMjcuNjldLCJleCI6WzQ4LDg4LDM1LjJdLCJnIjo3OS4zNH19LHsiaWQiOiIyNS0wMDgxIiwibmFtZSI6IkFOREFMSVMsIEFWUklMIElOR1JJRCBWQUxFTlpVRUxBIiwic2VjIjoiU0NJMi0yIiwibXRnIjo4MC4zNCwiZnRnIjo4MC44OSwiZmciOjgwLjYyLCJtdCI6eyJ3byI6W1s0LDhdLDEyLDc2LDIyLjhdLCJwYiI6W1syMCwyNSwxN10sNjIsOTMuMTQsMjcuOTRdLCJleCI6WzM0LDc0LDI5LjZdLCJnIjo4MC4zNH0sImZ0Ijp7ImFzIjpbWzMxLG51bGxdLDMxLDU3LjA2LDE3LjEyXSwic3kiOltbMzAsMjAsMTZdLDY2LDk2LjU3LDI4Ljk3XSwiZXgiOls0Nyw4NywzNC44XSwiZyI6ODAuODl9fSx7ImlkIjoiMjUtMDM3OSIsIm5hbWUiOiJBUkVWQUxPLCBHQUJSSUVMIEFEUklBTiBFU1BJTk8iLCJzZWMiOiJTQ0kyLTIiLCJtdGciOjk0LjEsImZ0ZyI6OTMuMjQsImZnIjo5My42NywibXQiOnsid28iOltbOSwxMF0sMTksOTcsMjkuMV0sInBiIjpbWzIwLDI2LDE3XSw2Myw5NCwyOC4yXSwiZXgiOls1Miw5MiwzNi44XSwiZyI6OTQuMX0sImZ0Ijp7ImFzIjpbWzIzLDY2XSw4OSw4OC45OSwyNi43XSwic3kiOltbMzAsMTksMjBdLDY5LDk5LjE0LDI5Ljc0XSwiZXgiOls1Miw5MiwzNi44XSwiZyI6OTMuMjR9fSx7ImlkIjoiMjUtMDA1MCIsIm5hbWUiOiJBVUpFUk8sIENMRU9EQVJOIFlWQU5JQyBGRVJNQU5URVoiLCJzZWMiOiJTQ0kyLTIiLCJtdGciOjkyLjksImZ0ZyI6ODcuNzgsImZnIjo5MC4zNCwibXQiOnsid28iOltbMTAsOV0sMTksOTcsMjkuMV0sInBiIjpbWzIwLDI2LDE3XSw2Myw5NCwyOC4yXSwiZXgiOls0OSw4OSwzNS42XSwiZyI6OTIuOX0sImZ0Ijp7ImFzIjpbWzIzLDQwXSw2Myw3NC42OCwyMi40XSwic3kiOltbMzAsMjAsMTZdLDY2LDk2LjU3LDI4Ljk3XSwiZXgiOls1MSw5MSwzNi40XSwiZyI6ODcuNzh9fSx7ImlkIjoiMjUtMDA1NSIsIm5hbWUiOiJCQUNPLCBOQVRIQUxJRSBST1NFIFZBTEVSQSIsInNlYyI6IlNDSTItMiIsIm10ZyI6ODEuMSwiZnRnIjo5MS40MiwiZmciOjg2LjI2LCJtdCI6eyJ3byI6W1szLDEwXSwxMyw3OSwyMy43XSwicGIiOltbMjAsMjUsMThdLDYzLDk0LDI4LjJdLCJleCI6WzMzLDczLDI5LjJdLCJnIjo4MS4xfSwiZnQiOnsiYXMiOltbMTIsNjJdLDc0LDgwLjczLDI0LjIyXSwic3kiOltbMzAsMjAsMjBdLDcwLDEwMCwzMF0sImV4IjpbNTMsOTMsMzcuMl0sImciOjkxLjQyfX0seyJpZCI6IjI0LTAxMjIiLCJuYW1lIjoiQkFKQSwgUVVFRU5DWSBNQUUgUkVTRVJWQSIsInNlYyI6IlNDSTItMiIsIm10ZyI6ODMuNCwiZnRnIjo4OC4yMiwiZmciOjg1LjgxLCJtdCI6eyJ3byI6W1s3LDVdLDEyLDc2LDIyLjhdLCJwYiI6W1syMCwyNiwxN10sNjMsOTQsMjguMl0sImV4IjpbNDEsODEsMzIuNF0sImciOjgzLjR9LCJmdCI6eyJhcyI6W1sxNiw1OF0sNzQsODAuNzMsMjQuMjJdLCJzeSI6W1szMCwyMCwyMF0sNzAsMTAwLDMwXSwiZXgiOls0NSw4NSwzNF0sImciOjg4LjIyfX0seyJpZCI6IjI1LTAwMzYiLCJuYW1lIjoiQkFMSUFPLCBQUkVDSU9VUyBLQVRFIFNBUVVJTE9OIiwic2VjIjoiU0NJMi0yIiwibXRnIjo5MC4zNCwiZnRnIjo5NS4yNCwiZmciOjkyLjc5LCJtdCI6eyJ3byI6W1sxMCwxMF0sMjAsMTAwLDMwXSwicGIiOltbMjAsMjUsMTddLDYyLDkzLjE0LDI3Ljk0XSwiZXgiOls0MSw4MSwzMi40XSwiZyI6OTAuMzR9LCJmdCI6eyJhcyI6W1syMiw2M10sODUsODYuNzksMjYuMDRdLCJzeSI6W1szMCwyMCwyMF0sNzAsMTAwLDMwXSwiZXgiOls1OCw5OCwzOS4yXSwiZyI6OTUuMjR9fSx7ImlkIjoiMjUtMDA5NyIsIm5hbWUiOiJCRVJOQVJETywgUEFVTEEgSkFORSBSRUJBWUEiLCJzZWMiOiJTQ0kyLTIiLCJtdGciOjk2LjYsImZ0ZyI6OTcuNDEsImZnIjo5NywibXQiOnsid28iOltbMTAsMTBdLDIwLDEwMCwzMF0sInBiIjpbWzIwLDI1LDE4XSw2Myw5NCwyOC4yXSwiZXgiOls1Niw5NiwzOC40XSwiZyI6OTYuNn0sImZ0Ijp7ImFzIjpbWzM0LDY5XSwxMDMsOTYuNywyOS4wMV0sInN5IjpbWzMwLDIwLDIwXSw3MCwxMDAsMzBdLCJleCI6WzU2LDk2LDM4LjRdLCJnIjo5Ny40MX19LHsiaWQiOiIyNS0wMTQ3IiwibmFtZSI6IkJPUkJFLCBZRVNIQSBTSEFORUxMRSBMVUNISU5HIiwic2VjIjoiU0NJMi0yIiwibXRnIjo5MC45LCJmdGciOjc5LjU2LCJmZyI6ODUuMjMsIm10Ijp7IndvIjpbWzEwLDldLDE5LDk3LDI5LjFdLCJwYiI6W1syMCwyNSwxOF0sNjMsOTQsMjguMl0sImV4IjpbNDQsODQsMzMuNl0sImciOjkwLjl9LCJmdCI6eyJhcyI6W1syOSxudWxsXSwyOSw1NS45NiwxNi43OV0sInN5IjpbWzMwLDE5LDEwXSw1OSw5MC41NywyNy4xN10sImV4IjpbNDksODksMzUuNl0sImciOjc5LjU2fX0seyJpZCI6IjI1LTA0MDciLCJuYW1lIjoiQ0FMVkFSSU8sIEpFTk5FTFlOIFNFTE9ESU8iLCJzZWMiOiJTQ0kyLTIiLCJtdGciOjg5LjU2LCJmdGciOjk0LjgsImZnIjo5Mi4xOCwibXQiOnsid28iOltbOCw3XSwxNSw4NSwyNS41XSwicGIiOltbMjAsMjYsMThdLDY0LDk0Ljg2LDI4LjQ2XSwiZXgiOls0OSw4OSwzNS42XSwiZyI6ODkuNTZ9LCJmdCI6eyJhcyI6W1syOCw2OF0sOTYsOTIuODQsMjcuODVdLCJzeSI6W1szMCwxOSwyMF0sNjksOTkuMTQsMjkuNzRdLCJleCI6WzUzLDkzLDM3LjJdLCJnIjo5NC44fX0seyJpZCI6IjI1LTAwODQiLCJuYW1lIjoiQ0FTVFJPLCBBTlRIT05ZIEVHSVBUTyIsInNlYyI6IlNDSTItMiIsIm10ZyI6OTEuMSwiZnRnIjo5Ni42OCwiZmciOjkzLjg5LCJtdCI6eyJ3byI6W1s5LDhdLDE3LDkxLDI3LjNdLCJwYiI6W1syMCwyNiwxN10sNjMsOTQsMjguMl0sImV4IjpbNDksODksMzUuNl0sImciOjkxLjF9LCJmdCI6eyJhcyI6W1szNCw2N10sMTAxLDk1LjYsMjguNjhdLCJzeSI6W1szMCwyMCwyMF0sNzAsMTAwLDMwXSwiZXgiOls1NSw5NSwzOF0sImciOjk2LjY4fX0seyJpZCI6IjI1LTAxMjIiLCJuYW1lIjoiREUgSkVTVVMsIFBSSU5DRVNTIE5JQ09MRSBCQU5UQSIsInNlYyI6IlNDSTItMiIsIm10ZyI6ODkuODQsImZ0ZyI6OTQuNjYsImZnIjo5Mi4yNSwibXQiOnsid28iOltbOSwxMF0sMTksOTcsMjkuMV0sInBiIjpbWzIwLDI1LDE3XSw2Miw5My4xNCwyNy45NF0sImV4IjpbNDIsODIsMzIuOF0sImciOjg5Ljg0fSwiZnQiOnsiYXMiOltbMzQsNjZdLDEwMCw5NS4wNSwyOC41MV0sInN5IjpbWzMwLDE5LDIwXSw2OSw5OS4xNCwyOS43NF0sImV4IjpbNTEsOTEsMzYuNF0sImciOjk0LjY2fX0seyJpZCI6IjI1LTAxNDYiLCJuYW1lIjoiREVMQSBDUlVaLCBJU0FCRUwgRVVOSUNFIElOR0FEIiwic2VjIjoiU0NJMi0yIiwibXRnIjo4MS40NiwiZnRnIjo3MS4zLCJmZyI6NzYuMzgsIm10Ijp7IndvIjpbWzMsN10sMTAsNzAsMjFdLCJwYiI6W1syMCwyNiwxOF0sNjQsOTQuODYsMjguNDZdLCJleCI6WzQwLDgwLDMyXSwiZyI6ODEuNDZ9LCJmdCI6eyJhcyI6W1s3LG51bGxdLDcsNDMuODUsMTMuMTZdLCJzeSI6W1szMCwxNSwxMF0sNTUsODcuMTQsMjYuMTRdLCJleCI6WzQwLDgwLDMyXSwiZyI6NzEuM319LHsiaWQiOiIyNS0wMDMzIiwibmFtZSI6IkRFUFJBLCBNQVJJT04gQUxKQVkgQVJTRU5JTyIsInNlYyI6IlNDSTItMiIsIm10ZyI6OTIuOCwiZnRnIjo5NS45NywiZmciOjk0LjM5LCJtdCI6eyJ3byI6W1s5LDldLDE4LDk0LDI4LjJdLCJwYiI6W1syMCwyNSwxOF0sNjMsOTQsMjguMl0sImV4IjpbNTEsOTEsMzYuNF0sImciOjkyLjh9LCJmdCI6eyJhcyI6W1szNCw3MF0sMTA0LDk3LjI1LDI5LjE3XSwic3kiOltbMzAsMjAsMjBdLDcwLDEwMCwzMF0sImV4IjpbNTIsOTIsMzYuOF0sImciOjk1Ljk3fX0seyJpZCI6IjI1LTAwOTQiLCJuYW1lIjoiR0FCQVMsIEFOR0VMIE1BWSBFU1BPTklMTEEiLCJzZWMiOiJTQ0kyLTIiLCJtdGciOjkwLjE0LCJmdGciOjg1LjE2LCJmZyI6ODcuNjUsIm10Ijp7IndvIjpbWzgsMTBdLDE4LDk0LDI4LjJdLCJwYiI6W1syMCwyNSwxN10sNjIsOTMuMTQsMjcuOTRdLCJleCI6WzQ1LDg1LDM0XSwiZyI6OTAuMTR9LCJmdCI6eyJhcyI6W1syLDU5XSw2MSw3My41OCwyMi4wN10sInN5IjpbWzMwLDIwLDE4XSw2OCw5OC4yOSwyOS40OV0sImV4IjpbNDQsODQsMzMuNl0sImciOjg1LjE2fX0seyJpZCI6IjI1LTAxMDQiLCJuYW1lIjoiR0FSQ0lBLCBCRU5FRElDVCBKQU1FUyBNT1NFTkRFIiwic2VjIjoiU0NJMi0yIiwibXRnIjo5Mi41LCJmdGciOjkwLjgsImZnIjo5MS42NSwibXQiOnsid28iOltbMTAsOV0sMTksOTcsMjkuMV0sInBiIjpbWzIwLDI2LDE3XSw2Myw5NCwyOC4yXSwiZXgiOls0OCw4OCwzNS4yXSwiZyI6OTIuNX0sImZ0Ijp7ImFzIjpbWzIyLDU5XSw4MSw4NC41OSwyNS4zOF0sInN5IjpbWzMwLDE4LDEyXSw2MCw5MS40MywyNy40M10sImV4IjpbNTUsOTUsMzhdLCJnIjo5MC44fX0seyJpZCI6IjI1LTAxNTMiLCJuYW1lIjoiR1VFUlpPTiwgR1dFTiBKVU5FTExFIE1PTlRBw5FFWiIsInNlYyI6IlNDSTItMiIsIm10ZyI6OTAuMTcsImZ0ZyI6OTAuNDYsImZnIjo5MC4zMSwibXQiOnsid28iOltbOSw3XSwxNiw4OCwyNi40XSwicGIiOltbMjAsMjgsMThdLDY2LDk2LjU3LDI4Ljk3XSwiZXgiOls0Nyw4NywzNC44XSwiZyI6OTAuMTd9LCJmdCI6eyJhcyI6W1sxNCw1OV0sNzMsODAuMTgsMjQuMDZdLCJzeSI6W1szMCwyMCwyMF0sNzAsMTAwLDMwXSwiZXgiOls1MSw5MSwzNi40XSwiZyI6OTAuNDZ9fSx7ImlkIjoiMjUtMDEwMyIsIm5hbWUiOiJIRUNIQU5PVkEsIEpPSE4gS0VSQklFIERFUk9KQSIsInNlYyI6IlNDSTItMiIsIm10ZyI6ODkuMiwiZnRnIjo4NS42NCwiZmciOjg3LjQyLCJtdCI6eyJ3byI6W1s5LDldLDE4LDk0LDI4LjJdLCJwYiI6W1syMCwyNiwxN10sNjMsOTQsMjguMl0sImV4IjpbNDIsODIsMzIuOF0sImciOjg5LjJ9LCJmdCI6eyJhcyI6W1s3LDYwXSw2Nyw3Ni44OCwyMy4wNl0sInN5IjpbWzMwLDIwLDE2XSw2Niw5Ni41NywyOC45N10sImV4IjpbNDQsODQsMzMuNl0sImciOjg1LjY0fX0seyJpZCI6IjI1LTAwNDYiLCJuYW1lIjoiSU5TSUdORSwgUFJJTkNFIERXWUFORSBORUJSRVMiLCJzZWMiOiJTQ0kyLTIiLCJtdGciOjg4LjQsImZ0ZyI6ODguOTMsImZnIjo4OC42NiwibXQiOnsid28iOltbOSw1XSwxNCw4MiwyNC42XSwicGIiOltbMjAsMjYsMTddLDYzLDk0LDI4LjJdLCJleCI6WzQ5LDg5LDM1LjZdLCJnIjo4OC40fSwiZnQiOnsiYXMiOltbMjIsNTNdLDc1LDgxLjI4LDI0LjM5XSwic3kiOltbMzAsMTksMjBdLDY5LDk5LjE0LDI5Ljc0XSwiZXgiOls0Nyw4NywzNC44XSwiZyI6ODguOTN9fSx7ImlkIjoiMjUtMDA1NiIsIm5hbWUiOiJNQUJBTE9ULCBEQU5JRUxBIFJPU0UgTU9SQUxFUyIsInNlYyI6IlNDSTItMiIsIm10ZyI6OTQuOTcsImZ0ZyI6OTYuNjgsImZnIjo5NS44MywibXQiOnsid28iOltbMTAsMTBdLDIwLDEwMCwzMF0sInBiIjpbWzIwLDI4LDE4XSw2Niw5Ni41NywyOC45N10sImV4IjpbNTAsOTAsMzZdLCJnIjo5NC45N30sImZ0Ijp7ImFzIjpbWzMxLDcwXSwxMDEsOTUuNiwyOC42OF0sInN5IjpbWzMwLDIwLDIwXSw3MCwxMDAsMzBdLCJleCI6WzU1LDk1LDM4XSwiZyI6OTYuNjh9fSx7ImlkIjoiMjUtMDA5MCIsIm5hbWUiOiJNQU5BTE8sIEFMTEFZU0EgQ0xBSVJFIEtJU0tJU0FOIiwic2VjIjoiU0NJMi0yIiwibXRnIjo4Ni4zNCwiZnRnIjo4NC43LCJmZyI6ODUuNTIsIm10Ijp7IndvIjpbWzgsOF0sMTYsODgsMjYuNF0sInBiIjpbWzIwLDI1LDE3XSw2Miw5My4xNCwyNy45NF0sImV4IjpbNDAsODAsMzJdLCJnIjo4Ni4zNH0sImZ0Ijp7ImFzIjpbWzEyLDU4XSw3MCw3OC41MywyMy41Nl0sInN5IjpbWzMwLDIwLDEyXSw2Miw5My4xNCwyNy45NF0sImV4IjpbNDMsODMsMzMuMl0sImciOjg0Ljd9fSx7ImlkIjoiMjUtMDExMyIsIm5hbWUiOiJNQVJBR0FOQSwgQU5HRUxCRVJUIEpBTE1BU0NPIiwic2VjIjoiU0NJMi0yIiwibXRnIjo5MS41LCJmdGciOjk1LjQxLCJmZyI6OTMuNDUsIm10Ijp7IndvIjpbWzgsOV0sMTcsOTEsMjcuM10sInBiIjpbWzIwLDI2LDE3XSw2Myw5NCwyOC4yXSwiZXgiOls1MCw5MCwzNl0sImciOjkxLjV9LCJmdCI6eyJhcyI6W1szMSw1OV0sOTAsODkuNTQsMjYuODZdLCJzeSI6W1szMCwxOSwyMF0sNjksOTkuMTQsMjkuNzRdLCJleCI6WzU3LDk3LDM4LjhdLCJnIjo5NS40MX19LHsiaWQiOiIyNS0wMDcxIiwibmFtZSI6Ik1FUkNBRE8sIE5FTFpBIE1BUkVFIENBQlJBTCIsInNlYyI6IlNDSTItMiIsIm10ZyI6OTMuNjcsImZ0ZyI6OTUuNDMsImZnIjo5NC41NSwibXQiOnsid28iOltbOSwxMF0sMTksOTcsMjkuMV0sInBiIjpbWzIwLDI4LDE4XSw2Niw5Ni41NywyOC45N10sImV4IjpbNDksODksMzUuNl0sImciOjkzLjY3fSwiZnQiOnsiYXMiOltbMjcsNjRdLDkxLDkwLjA5LDI3LjAzXSwic3kiOltbMzAsMjAsMjBdLDcwLDEwMCwzMF0sImV4IjpbNTYsOTYsMzguNF0sImciOjk1LjQzfX0seyJpZCI6IjI1LTAxNDIiLCJuYW1lIjoiTkFFTCwgSk9JQ0UgQVZJTEEiLCJzZWMiOiJTQ0kyLTIiLCJtdGciOjg0LjYsImZ0ZyI6ODEuNzMsImZnIjo4My4xNiwibXQiOnsid28iOltbMyw5XSwxMiw3NiwyMi44XSwicGIiOltbMjAsMjYsMTddLDYzLDk0LDI4LjJdLCJleCI6WzQ0LDg0LDMzLjZdLCJnIjo4NC42fSwiZnQiOnsiYXMiOltbMTYsbnVsbF0sMTYsNDguODEsMTQuNjRdLCJzeSI6W1szMCwxOCwyMF0sNjgsOTguMjksMjkuNDldLCJleCI6WzU0LDk0LDM3LjZdLCJnIjo4MS43M319LHsiaWQiOiIyNS0wMDk2IiwibmFtZSI6IlBBQkxFTywgTUFSSyBWSU5DRU5UIE9OQVRPIiwic2VjIjoiU0NJMi0yIiwibXRnIjo5Mi4xNywiZnRnIjo5NS40NSwiZmciOjkzLjgxLCJtdCI6eyJ3byI6W1sxMCwxMF0sMjAsMTAwLDMwXSwicGIiOltbMjAsMjgsMThdLDY2LDk2LjU3LDI4Ljk3XSwiZXgiOls0Myw4MywzMy4yXSwiZyI6OTIuMTd9LCJmdCI6eyJhcyI6W1syNyw2OV0sOTYsOTIuODQsMjcuODVdLCJzeSI6W1szMCwyMCwyMF0sNzAsMTAwLDMwXSwiZXgiOls1NCw5NCwzNy42XSwiZyI6OTUuNDV9fSx7ImlkIjoiMjUtMDE2NCIsIm5hbWUiOiJQRVFVRVJPLCBNSUNDTyBUUk9XQSBSRUJVVE9DIiwic2VjIjoiU0NJMi0yIiwibXRnIjo4NC42NiwiZnRnIjo5NS44NSwiZmciOjkwLjI2LCJtdCI6eyJ3byI6W1s1LDVdLDEwLDcwLDIxXSwicGIiOltbMjAsMjYsMThdLDY0LDk0Ljg2LDI4LjQ2XSwiZXgiOls0OCw4OCwzNS4yXSwiZyI6ODQuNjZ9LCJmdCI6eyJhcyI6W1szNCw2Ml0sOTYsOTIuODQsMjcuODVdLCJzeSI6W1szMCwyMCwyMF0sNzAsMTAwLDMwXSwiZXgiOls1NSw5NSwzOF0sImciOjk1Ljg1fX0seyJpZCI6IjI1LTAxNDkiLCJuYW1lIjoiUkFNT1MsIEdSWUNJQSBNQUUgQ0FUQUxBTiIsInNlYyI6IlNDSTItMiIsIm10ZyI6OTQuMSwiZnRnIjo5Mi4zNywiZmciOjkzLjI0LCJtdCI6eyJ3byI6W1sxMCw5XSwxOSw5NywyOS4xXSwicGIiOltbMjAsMjYsMTddLDYzLDk0LDI4LjJdLCJleCI6WzUyLDkyLDM2LjhdLCJnIjo5NC4xfSwiZnQiOnsiYXMiOltbMzQsNTddLDkxLDkwLjA5LDI3LjAzXSwic3kiOltbMzAsMTksMjBdLDY5LDk5LjE0LDI5Ljc0XSwiZXgiOls0OSw4OSwzNS42XSwiZyI6OTIuMzd9fSx7ImlkIjoiMjUtMDA4OSIsIm5hbWUiOiJSRUFOWkFSRVMsIENIUklTVElORSBKQU5FIENBUkFOREFORyIsInNlYyI6IlNDSTItMiIsIm10ZyI6ODYuNjQsImZ0ZyI6NzkuMjcsImZnIjo4Mi45NiwibXQiOnsid28iOltbMTAsOV0sMTksOTcsMjkuMV0sInBiIjpbWzIwLDI1LDE3XSw2Miw5My4xNCwyNy45NF0sImV4IjpbMzQsNzQsMjkuNl0sImciOjg2LjY0fSwiZnQiOnsiYXMiOltbMjUsbnVsbF0sMjUsNTMuNzYsMTYuMTNdLCJzeSI6W1szMCwxOCwxNF0sNjIsOTMuMTQsMjcuOTRdLCJleCI6WzQ4LDg4LDM1LjJdLCJnIjo3OS4yN319LHsiaWQiOiIyNS0wMDkzIiwibmFtZSI6IlJPVkVSTywgSkFDT0IgRE9NSU5JQyBWSUxMQU5VRVZBIiwic2VjIjoiU0NJMi0yIiwibXRnIjo4OS44LCJmdGciOjg1LjYxLCJmZyI6ODcuNywibXQiOnsid28iOltbMTAsMTBdLDIwLDEwMCwzMF0sInBiIjpbWzIwLDI2LDE3XSw2Myw5NCwyOC4yXSwiZXgiOlszOSw3OSwzMS42XSwiZyI6ODkuOH0sImZ0Ijp7ImFzIjpbWzksNTNdLDYyLDc0LjEzLDIyLjI0XSwic3kiOltbMzAsMjAsMTZdLDY2LDk2LjU3LDI4Ljk3XSwiZXgiOls0Niw4NiwzNC40XSwiZyI6ODUuNjF9fSx7ImlkIjoiMjUtMDAzNSIsIm5hbWUiOiJTQU5DSEVaLCBLRU4gREVOSUVMIFJFQU1CT05BWkEiLCJzZWMiOiJTQ0kyLTIiLCJtdGciOjkxLjYsImZ0ZyI6OTMuNzgsImZnIjo5Mi42OSwibXQiOnsid28iOltbMTAsOF0sMTgsOTQsMjguMl0sInBiIjpbWzIwLDI1LDE4XSw2Myw5NCwyOC4yXSwiZXgiOls0OCw4OCwzNS4yXSwiZyI6OTEuNn0sImZ0Ijp7ImFzIjpbWzMxLDUwXSw4MSw4NC41OSwyNS4zOF0sInN5IjpbWzMwLDIwLDIwXSw3MCwxMDAsMzBdLCJleCI6WzU2LDk2LDM4LjRdLCJnIjo5My43OH19LHsiaWQiOiIyNS0wMDcyIiwibmFtZSI6IlNBUklPTiwgSk9ITiBSRVkgUVVJTkFPIiwic2VjIjoiU0NJMi0yIiwibXRnIjo4OC4yNywiZnRnIjo4Ni44OCwiZmciOjg3LjU4LCJtdCI6eyJ3byI6W1s4LDldLDE3LDkxLDI3LjNdLCJwYiI6W1syMCwyOCwxOF0sNjYsOTYuNTcsMjguOTddLCJleCI6WzQwLDgwLDMyXSwiZyI6ODguMjd9LCJmdCI6eyJhcyI6W1syMCw0NF0sNjQsNzUuMjMsMjIuNTddLCJzeSI6W1szMCwxOSwxNl0sNjUsOTUuNzEsMjguNzFdLCJleCI6WzQ5LDg5LDM1LjZdLCJnIjo4Ni44OH19LHsiaWQiOiIyNS0wNDEyIiwibmFtZSI6IlRBTkRBTkcsIEFMTEVTU0FORFJBIEJBUlJBTUVEQSIsInNlYyI6IlNDSTItMiIsIm10ZyI6ODkuOCwiZnRnIjo3Mi4xMiwiZmciOjgwLjk2LCJtdCI6eyJ3byI6W1sxMCwxMF0sMjAsMTAwLDMwXSwicGIiOltbMjAsMjYsMTddLDYzLDk0LDI4LjJdLCJleCI6WzM5LDc5LDMxLjZdLCJnIjo4OS44fSwiZnQiOnsiYXMiOltbOCxudWxsXSw4LDQ0LjQsMTMuMzJdLCJzeSI6W1szMCwxNSwxMV0sNTYsODgsMjYuNF0sImV4IjpbNDEsODEsMzIuNF0sImciOjcyLjEyfX0seyJpZCI6IjI1LTAxNzMiLCJuYW1lIjoiVEVMRVdJSywgSkFOIExFU0xJRSBCQUxJTEEiLCJzZWMiOiJTQ0kyLTIiLCJtdGciOjkxLjE2LCJmdGciOjc5Ljk0LCJmZyI6ODUuNTUsIm10Ijp7IndvIjpbWzksMTBdLDE5LDk3LDI5LjFdLCJwYiI6W1syMCwyNiwxOF0sNjQsOTQuODYsMjguNDZdLCJleCI6WzQ0LDg0LDMzLjZdLCJnIjo5MS4xNn0sImZ0Ijp7ImFzIjpbWzE4LG51bGxdLDE4LDQ5LjkxLDE0Ljk3XSwic3kiOltbMzAsMjAsMTZdLDY2LDk2LjU3LDI4Ljk3XSwiZXgiOls1MCw5MCwzNl0sImciOjc5Ljk0fX0seyJpZCI6IjI1LTAxMzciLCJuYW1lIjoiVFVHQU8sIEpBU01JTiBCVU5PQU4iLCJzZWMiOiJTQ0kyLTIiLCJtdGciOjkwLjE2LCJmdGciOjg4LjIxLCJmZyI6ODkuMTgsIm10Ijp7IndvIjpbWzgsOV0sMTcsOTEsMjcuM10sInBiIjpbWzIwLDI2LDE4XSw2NCw5NC44NiwyOC40Nl0sImV4IjpbNDYsODYsMzQuNF0sImciOjkwLjE2fSwiZnQiOnsiYXMiOltbMjQsNTJdLDc2LDgxLjgzLDI0LjU1XSwic3kiOltbMzAsMTgsMTZdLDY0LDk0Ljg2LDI4LjQ2XSwiZXgiOls0OCw4OCwzNS4yXSwiZyI6ODguMjF9fSx7ImlkIjoiMjYtMzI3OCIsIm5hbWUiOiJBR1VJTEFOLCBNQS4gQUxMSVlBSCBNSUtBRUxBIEFSVEVUQSIsInNlYyI6IkVDRUQxLTMiLCJtdGciOjc0LjcxLCJmdGciOjg3LjU3LCJmZyI6ODEuMTQsIm10Ijp7IndvIjpbWzgsNCw2XSwxOCw2Ny42OSwyMC4zMV0sInBiIjpbWzMwLDUwXSw4MCw5My4zMywyOF0sImV4IjpbMjYsNjYsMjYuNF0sImciOjc0LjcxfSwiZnQiOnsiYXMiOltbMTMsMTIsMjAsMzUsMzUsMjddLDE0Miw5OC43NiwyOS42M10sInN5IjpbWzg4LjIsMzAsMThdLDEzNi4yLDk0LjQ4LDI4LjM0XSwiZXgiOlszNCw3NCwyOS42XSwiZyI6ODcuNTd9fSx7ImlkIjoiMjYtMDUyNCIsIm5hbWUiOiJBTEFZT04sIEFJWkEgUkFNT1MiLCJzZWMiOiJFQ0VEMS0zIiwibXRnIjo3OS4xMSwiZnRnIjo5Mi4wOSwiZmciOjg1LjYsIm10Ijp7IndvIjpbWzUsNCw5XSwxOCw2Ny42OSwyMC4zMV0sInBiIjpbWzMwLDUyXSw4Miw5NC42NywyOC40XSwiZXgiOlszNiw3NiwzMC40XSwiZyI6NzkuMTF9LCJmdCI6eyJhcyI6W1s4LDYsMTksMzUsMzUsMjhdLDEzMSw5NC4yMSwyOC4yNl0sInN5IjpbWzg4LjYsMzAsMjBdLDEzOC42LDk1LjQ0LDI4LjYzXSwiZXgiOls0OCw4OCwzNS4yXSwiZyI6OTIuMDl9fSx7ImlkIjoiMjYtMzE0MSIsIm5hbWUiOiJBTE9KQURPLCBMRUlBTk5FIEVTTEVSIiwic2VjIjoiRUNFRDEtMyIsIm10ZyI6NzcuNTEsImZ0ZyI6ODIuMjksImZnIjo3OS45LCJtdCI6eyJ3byI6W1s3LDQsN10sMTgsNjcuNjksMjAuMzFdLCJwYiI6W1szMCw1Ml0sODIsOTQuNjcsMjguNF0sImV4IjpbMzIsNzIsMjguOF0sImciOjc3LjUxfSwiZnQiOnsiYXMiOltbbnVsbCxudWxsLDE2LDM0LDM0LDI1XSwxMDksODUuMSwyNS41M10sInN5IjpbWzg1LDMwLDE4XSwxMzMsOTMuMiwyNy45Nl0sImV4IjpbMzIsNzIsMjguOF0sImciOjgyLjI5fX0seyJpZCI6IjI2LTMxMzMiLCJuYW1lIjoiQU1BU0FOLCBIT05FWSBKQU5FIFZJQ0VOVEUiLCJzZWMiOiJFQ0VEMS0zIiwibXRnIjo3Ni4zNywiZnRnIjo3NC44MSwiZmciOjc1LjU5LCJtdCI6eyJ3byI6W1s5LDUsNV0sMTksNjkuMjMsMjAuNzddLCJwYiI6W1szMCw1MF0sODAsOTMuMzMsMjhdLCJleCI6WzI5LDY5LDI3LjZdLCJnIjo3Ni4zN30sImZ0Ijp7ImFzIjpbWzcsMTEsMjAsMTAsMTAsbnVsbF0sNTgsNjQsMTkuMl0sInN5IjpbWzg1LjQsMzAsMThdLDEzMy40LDkzLjM2LDI4LjAxXSwiZXgiOlsyOSw2OSwyNy42XSwiZyI6NzQuODF9fSx7ImlkIjoiMjYtMDQzMCIsIm5hbWUiOiJBUVVFLCBGUkFOQ0hFU0tBIFBFRFJJw5FBIiwic2VjIjoiRUNFRDEtMyIsIm10ZyI6NzUuNjYsImZ0ZyI6ODUuMDksImZnIjo4MC4zOCwibXQiOnsid28iOltbNCw2LDRdLDE0LDYxLjU0LDE4LjQ2XSwicGIiOltbMjcsNDddLDc0LDg5LjMzLDI2LjhdLCJleCI6WzM2LDc2LDMwLjRdLCJnIjo3NS42Nn0sImZ0Ijp7ImFzIjpbWzEyLDEyLDIwLDMzLDMzLDI2XSwxMzYsOTYuMjgsMjguODhdLCJzeSI6W1s4OC4xLDMwLDE3XSwxMzUuMSw5NC4wNCwyOC4yMV0sImV4IjpbMzAsNzAsMjhdLCJnIjo4NS4wOX19LHsiaWQiOiIyNi0zMTQ0IiwibmFtZSI6IkJBVVRJU1RBLCBLWkFSSU5BIExFTklDRSBTSUNBVCIsInNlYyI6IkVDRUQxLTMiLCJtdGciOjc1LjgzLCJmdGciOjg2Ljk1LCJmZyI6ODEuMzksIm10Ijp7IndvIjpbWzgsOCw0XSwyMCw3MC43NywyMS4yM10sInBiIjpbWzMwLDQ3XSw3Nyw5MS4zMywyNy40XSwiZXgiOlsyOCw2OCwyNy4yXSwiZyI6NzUuODN9LCJmdCI6eyJhcyI6W1sxMiwxMiwyMCwzNSwzNCwyOF0sMTQxLDk4LjM0LDI5LjVdLCJzeSI6W1s4MS43LDMwLDE3XSwxMjguNyw5MS40OCwyNy40NF0sImV4IjpbMzUsNzUsMzBdLCJnIjo4Ni45NX19LHsiaWQiOiIyNi0wNDMxIiwibmFtZSI6IkJVUkNFLCBBTkdFTCBPTEVBIiwic2VjIjoiRUNFRDEtMyIsIm10ZyI6ODIuMTIsImZ0ZyI6OTEuNzUsImZnIjo4Ni45NCwibXQiOnsid28iOltbMTAsNywxMV0sMjgsODMuMDgsMjQuOTJdLCJwYiI6W1syNyw0N10sNzQsODkuMzMsMjYuOF0sImV4IjpbMzYsNzYsMzAuNF0sImciOjgyLjEyfSwiZnQiOnsiYXMiOltbMTAsMTIsMjAsMzQsMzUsMjhdLDEzOSw5Ny41MiwyOS4yNl0sInN5IjpbWzg0LjEsMzAsMjBdLDEzNC4xLDkzLjY0LDI4LjA5XSwiZXgiOls0Niw4NiwzNC40XSwiZyI6OTEuNzV9fSx7ImlkIjoiMjYtMDQ2NiIsIm5hbWUiOiJDQU1QT01BTkVTLCBKRU5FTFlOIC0iLCJzZWMiOiJFQ0VEMS0zIiwibXRnIjo4NC42OCwiZnRnIjo5Mi4zLCJmZyI6ODguNDksIm10Ijp7IndvIjpbWzcsOCw5XSwyNCw3Ni45MiwyMy4wOF0sInBiIjpbWzMwLDUwXSw4MCw5My4zMywyOF0sImV4IjpbNDQsODQsMzMuNl0sImciOjg0LjY4fSwiZnQiOnsiYXMiOltbMTEsMTIsMjAsMzEsMzUsMjhdLDEzNyw5Ni42OSwyOS4wMV0sInN5IjpbWzkwLjgsMzAsMjBdLDE0MC44LDk2LjMyLDI4LjldLCJleCI6WzQ2LDg2LDM0LjRdLCJnIjo5Mi4zfX0seyJpZCI6IjI2LTMzMTUiLCJuYW1lIjoiQ0FTVEHDkUVEQSwgSkVBTk5FIENMQVVSIiwic2VjIjoiRUNFRDEtMyIsIm10ZyI6ODAuMjksImZ0ZyI6ODQuOTgsImZnIjo4Mi42MywibXQiOnsid28iOltbOSw1LDddLDIxLDcyLjMxLDIxLjY5XSwicGIiOltbMzAsNTNdLDgzLDk1LjMzLDI4LjZdLCJleCI6WzM1LDc1LDMwXSwiZyI6ODAuMjl9LCJmdCI6eyJhcyI6W1sxMiwxMCwxNSwzMSwzMSwyM10sMTIyLDkwLjQ4LDI3LjE0XSwic3kiOltbODIuNiwzMCwxNl0sMTI4LjYsOTEuNDQsMjcuNDNdLCJleCI6WzM2LDc2LDMwLjRdLCJnIjo4NC45OH19LHsiaWQiOiIyNi0zMjY5IiwibmFtZSI6IkNBVEFORElKQU4sIFpBTklBSCBTSEVFTiBBTkNIRVRBIiwic2VjIjoiRUNFRDEtMyIsIm10ZyI6NzUuMzgsImZ0ZyI6NzQuOTcsImZnIjo3NS4xOCwibXQiOnsid28iOltbMyw0LDldLDE2LDY0LjYyLDE5LjM4XSwicGIiOltbMjcsNDddLDc0LDg5LjMzLDI2LjhdLCJleCI6WzMzLDczLDI5LjJdLCJnIjo3NS4zOH0sImZ0Ijp7ImFzIjpbWzcsOCwxMCwxMCwxMCxudWxsXSw0NSw1OC42MiwxNy41OV0sInN5IjpbWzg2LjksMzAsMThdLDEzNC45LDkzLjk2LDI4LjE5XSwiZXgiOlszMyw3MywyOS4yXSwiZyI6NzQuOTd9fSx7ImlkIjoiMjYtMDQ0NSIsIm5hbWUiOiJDQVlBQllBQiwgTEFSQSBKQVNNSU4gR0FSQ0lBIiwic2VjIjoiRUNFRDEtMyIsIm10ZyI6NzguNTUsImZ0ZyI6ODUuNzcsImZnIjo4Mi4xNiwibXQiOnsid28iOltbNiw2LDEwXSwyMiw3My44NSwyMi4xNV0sInBiIjpbWzMwLDUyXSw4Miw5NC42NywyOC40XSwiZXgiOlszMCw3MCwyOF0sImciOjc4LjU1fSwiZnQiOnsiYXMiOltbMTIsbnVsbCwxNSwzMiwzMywyOF0sMTIwLDg5LjY2LDI2LjldLCJzeSI6W1s5MS4zLDMwLDE2XSwxMzcuMyw5NC45MiwyOC40OF0sImV4IjpbMzYsNzYsMzAuNF0sImciOjg1Ljc3fX0seyJpZCI6IjI2LTA0NzAiLCJuYW1lIjoiQ0hBVkVaLCBTQUlOVCBSRVlMWU4gUk9BIiwic2VjIjoiRUNFRDEtMyIsIm10ZyI6ODEuNjgsImZ0ZyI6OTEuOTYsImZnIjo4Ni44MiwibXQiOnsid28iOltbOSw2LDldLDI0LDc2LjkyLDIzLjA4XSwicGIiOltbMzAsNDddLDc3LDkxLjMzLDI3LjRdLCJleCI6WzM4LDc4LDMxLjJdLCJnIjo4MS42OH0sImZ0Ijp7ImFzIjpbWzE0LDEyLDIwLDM1LDM0LDI3XSwxNDIsOTguNzYsMjkuNjNdLCJzeSI6W1s4OS40LDMwLDIwXSwxMzkuNCw5NS43NiwyOC43M10sImV4IjpbNDQsODQsMzMuNl0sImciOjkxLjk2fX0seyJpZCI6IjI2LTA0MjAiLCJuYW1lIjoiQ1VFTExPLCBKQURJRUxZTiBNQUVTVFJFIiwic2VjIjoiRUNFRDEtMyIsIm10ZyI6ODYuODUsImZ0ZyI6OTQuMDQsImZnIjo5MC40NCwibXQiOnsid28iOltbNyw4LDE1XSwzMCw4Ni4xNSwyNS44NV0sInBiIjpbWzMwLDUzXSw4Myw5NS4zMywyOC42XSwiZXgiOls0MSw4MSwzMi40XSwiZyI6ODYuODV9LCJmdCI6eyJhcyI6W1sxMywxMiwyMCwzNSwzNSwyN10sMTQyLDk4Ljc2LDI5LjYzXSwic3kiOltbOTMuNCwzMCwyMF0sMTQzLjQsOTcuMzYsMjkuMjFdLCJleCI6WzQ4LDg4LDM1LjJdLCJnIjo5NC4wNH19LHsiaWQiOiIyNi0zMzA4IiwibmFtZSI6IkNVUklCQU5HLCBBU0hMRVktSkVBTiBDQUxBQ0NBRyIsInNlYyI6IkVDRUQxLTMiLCJtdGciOjgxLjYsImZ0ZyI6ODYuMjQsImZnIjo4My45MiwibXQiOnsid28iOltbOSw2LDExXSwyNiw4MCwyNF0sInBiIjpbWzMwLDUyXSw4Miw5NC42NywyOC40XSwiZXgiOlszMyw3MywyOS4yXSwiZyI6ODEuNn0sImZ0Ijp7ImFzIjpbWzEzLDEyLDIwLDM1LDM1LDI4XSwxNDMsOTkuMTcsMjkuNzVdLCJzeSI6W1s4Ny40LDMwLDIwXSwxMzcuNCw5NC45NiwyOC40OV0sImV4IjpbMzAsNzAsMjhdLCJnIjo4Ni4yNH19LHsiaWQiOiIyNi0zMTk1IiwibmFtZSI6IkRFIExBIFZFR0EsIEpFUkFJWkFIIE5BRElORSBDQVJJw5FPIiwic2VjIjoiRUNFRDEtMyIsIm10ZyI6NzUuNTEsImZ0ZyI6ODguNiwiZmciOjgyLjA1LCJtdCI6eyJ3byI6W1s4LDUsNV0sMTgsNjcuNjksMjAuMzFdLCJwYiI6W1szMCw1MF0sODAsOTMuMzMsMjhdLCJleCI6WzI4LDY4LDI3LjJdLCJnIjo3NS41MX0sImZ0Ijp7ImFzIjpbWzEzLDExLDIwLDM1LDM1LDI3XSwxNDEsOTguMzQsMjkuNV0sInN5IjpbWzg1LjgsMzAsMjBdLDEzNS44LDk0LjMyLDI4LjNdLCJleCI6WzM3LDc3LDMwLjhdLCJnIjo4OC42fX0seyJpZCI6IjI2LTA0NTkiLCJuYW1lIjoiREVMSU5PLCBZRVNIQSBUSFlGRkFOSUUgQkFUQUNBTkRPIiwic2VjIjoiRUNFRDEtMyIsIm10ZyI6ODIuNTUsImZ0ZyI6ODguODgsImZnIjo4NS43MiwibXQiOnsid28iOltbNywzLDEyXSwyMiw3My44NSwyMi4xNV0sInBiIjpbWzMwLDUyXSw4Miw5NC42NywyOC40XSwiZXgiOls0MCw4MCwzMl0sImciOjgyLjU1fSwiZnQiOnsiYXMiOltbMTIsMTIsMjAsMzUsMzUsMjhdLDE0Miw5OC43NiwyOS42M10sInN5IjpbWzg1LjgsMzAsMThdLDEzMy44LDkzLjUyLDI4LjA2XSwiZXgiOlszOCw3OCwzMS4yXSwiZyI6ODguODh9fSx7ImlkIjoiMjYtMDUxNSIsIm5hbWUiOiJFU1RST1BFLCBNQVlPTklFIEpPSEFOTiBTQU5UT1MiLCJzZWMiOiJFQ0VEMS0zIiwibXRnIjo3Ni4yOSwiZnRnIjo4Ny4zNiwiZmciOjgxLjgzLCJtdCI6eyJ3byI6W1s5LDMsOV0sMjEsNzIuMzEsMjEuNjldLCJwYiI6W1szMCw0OV0sNzksOTIuNjcsMjcuOF0sImV4IjpbMjcsNjcsMjYuOF0sImciOjc2LjI5fSwiZnQiOnsiYXMiOltbMTQsbnVsbCwyMCwzNSwzNSwyN10sMTMxLDk0LjIxLDI4LjI2XSwic3kiOltbODEuOCwzMCwxNF0sMTI1LjgsOTAuMzIsMjcuMV0sImV4IjpbNDAsODAsMzJdLCJnIjo4Ny4zNn19LHsiaWQiOiIyNi0zMjUyIiwibmFtZSI6IkdBQlJFUywgUFJJTkNFU1MgSkFTTUlORSBERUxPUyBTQU5UT1MiLCJzZWMiOiJFQ0VEMS0zIiwibXRnIjo3NC44NSwiZnRnIjo4Ny42NSwiZmciOjgxLjI1LCJtdCI6eyJ3byI6W1s3LDQsNl0sMTcsNjYuMTUsMTkuODVdLCJwYiI6W1szMCw1M10sODMsOTUuMzMsMjguNl0sImV4IjpbMjYsNjYsMjYuNF0sImciOjc0Ljg1fSwiZnQiOnsiYXMiOltbMTAsNywyMCwzNSwzNSwyOF0sMTM1LDk1Ljg2LDI4Ljc2XSwic3kiOltbODQuMSwzMCwyMF0sMTM0LjEsOTMuNjQsMjguMDldLCJleCI6WzM3LDc3LDMwLjhdLCJnIjo4Ny42NX19LHsiaWQiOiIyNi0zMzIzIiwibmFtZSI6IkdPTlpBTEVTLCBSRUlHTiBBTk5FIFRPUlJFUyIsInNlYyI6IkVDRUQxLTMiLCJtdGciOjUzLjg1LCJmdGciOjQwLCJmZyI6NDYuOTIsIm10Ijp7IndvIjpbWzEwLDcsbnVsbF0sMTcsNjYuMTUsMTkuODVdLCJwYiI6W1szMCxudWxsXSwzMCw2MCwxOF0sImV4IjpbbnVsbCw0MCwxNl0sImciOjUzLjg1fSwiZnQiOnsiYXMiOltbbnVsbCxudWxsLG51bGwsbnVsbCxudWxsLG51bGxdLDAsNDAsMTJdLCJzeSI6W1tudWxsLG51bGwsbnVsbF0sMCw0MCwxMl0sImV4IjpbbnVsbCw0MCwxNl0sImciOjQwfX0seyJpZCI6IjI2LTMzMjUiLCJuYW1lIjoiTEFHUklNQVMsIFBBVUxPIERBUklMQUciLCJzZWMiOiJFQ0VEMS0zIiwibXRnIjo4MS4wOCwiZnRnIjo4OS4zOCwiZmciOjg1LjIzLCJtdCI6eyJ3byI6W1s3LDksOF0sMjQsNzYuOTIsMjMuMDhdLCJwYiI6W1syNyw0OV0sNzYsOTAuNjcsMjcuMl0sImV4IjpbMzcsNzcsMzAuOF0sImciOjgxLjA4fSwiZnQiOnsiYXMiOltbMTEsMTIsMjAsMzUsMzUsMjddLDE0MCw5Ny45MywyOS4zOF0sInN5IjpbWzc4LjcsMzAsMThdLDEyNi43LDkwLjY4LDI3LjJdLCJleCI6WzQyLDgyLDMyLjhdLCJnIjo4OS4zOH19LHsiaWQiOiIyNi0wNDUwIiwibmFtZSI6IkxJTSwgSkFERUlBIERFTklTQUJFTCBSSVZFUkEiLCJzZWMiOiJFQ0VEMS0zIiwibXRnIjo4My40OCwiZnRnIjo5MS40LCJmZyI6ODcuNDQsIm10Ijp7IndvIjpbWzksNiw5XSwyNCw3Ni45MiwyMy4wOF0sInBiIjpbWzMwLDUyXSw4Miw5NC42NywyOC40XSwiZXgiOls0MCw4MCwzMl0sImciOjgzLjQ4fSwiZnQiOnsiYXMiOltbMTIsMTIsMjAsMzUsMzUsMjddLDE0MSw5OC4zNCwyOS41XSwic3kiOltbODkuMSwzMCwyMF0sMTM5LjEsOTUuNjQsMjguNjldLCJleCI6WzQzLDgzLDMzLjJdLCJnIjo5MS40fX0seyJpZCI6IjI2LTMzNTQiLCJuYW1lIjoiTUFMTEFSSSwgSkVOTllDQSBCQUxVWVVUIiwic2VjIjoiRUNFRDEtMyIsIm10ZyI6NzMuODUsImZ0ZyI6ODcuNjQsImZnIjo4MC43NCwibXQiOnsid28iOltbMTAsMyw0XSwxNyw2Ni4xNSwxOS44NV0sInBiIjpbWzMwLDUyXSw4Miw5NC42NywyOC40XSwiZXgiOlsyNCw2NCwyNS42XSwiZyI6NzMuODV9LCJmdCI6eyJhcyI6W1sxMiwxMiwyMCwzNSwzNSwyOF0sMTQyLDk4Ljc2LDI5LjYzXSwic3kiOltbODQuMSwzMCwxNl0sMTMwLjEsOTIuMDQsMjcuNjFdLCJleCI6WzM2LDc2LDMwLjRdLCJnIjo4Ny42NH19LHsiaWQiOiIyNi0yOTk5IiwibmFtZSI6Ik1BTkRBV0UsIFBSSU5DRVNTIEFOTiBDRUxFU1RJTk8iLCJzZWMiOiJFQ0VEMS0zIiwibXRnIjo4MC4wOCwiZnRnIjo4OS4yNywiZmciOjg0LjY3LCJtdCI6eyJ3byI6W1s3LDQsMTNdLDI0LDc2LjkyLDIzLjA4XSwicGIiOltbMzAsNDldLDc5LDkyLjY3LDI3LjhdLCJleCI6WzMzLDczLDI5LjJdLCJnIjo4MC4wOH0sImZ0Ijp7ImFzIjpbWzEyLDExLDE5LDMzLDM0LDI1XSwxMzQsOTUuNDUsMjguNjNdLCJzeSI6W1s4Mi42LDMwLDE2XSwxMjguNiw5MS40NCwyNy40M10sImV4IjpbNDMsODMsMzMuMl0sImciOjg5LjI3fX0seyJpZCI6IjI2LTI3OTkiLCJuYW1lIjoiTUVQSUVaQSwgQVRBU0hBIFpZUkVMTEUgU0FFTCIsInNlYyI6IkVDRUQxLTMiLCJtdGciOjc5LjgzLCJmdGciOjgzLjY5LCJmZyI6ODEuNzYsIm10Ijp7IndvIjpbWzgsNCw4XSwyMCw3MC43NywyMS4yM10sInBiIjpbWzMwLDQ5XSw3OSw5Mi42NywyNy44XSwiZXgiOlszNyw3NywzMC44XSwiZyI6NzkuODN9LCJmdCI6eyJhcyI6W1sxMiwxMSwyMCwzNSwzNSxudWxsXSwxMTMsODYuNzYsMjYuMDNdLCJzeSI6W1s4Ny4yLDMwLDIwXSwxMzcuMiw5NC44OCwyOC40Nl0sImV4IjpbMzMsNzMsMjkuMl0sImciOjgzLjY5fX0seyJpZCI6IjI2LTA0NDYiLCJuYW1lIjoiTU9SRU5PLCBBTFlTU0EgRElBTk5FIEVOVFJFRElDSE8iLCJzZWMiOiJFQ0VEMS0zIiwibXRnIjo4My45MiwiZnRnIjo5MC43LCJmZyI6ODcuMzEsIm10Ijp7IndvIjpbWzcsNiwxNV0sMjgsODMuMDgsMjQuOTJdLCJwYiI6W1szMCw0OV0sNzksOTIuNjcsMjcuOF0sImV4IjpbMzgsNzgsMzEuMl0sImciOjgzLjkyfSwiZnQiOnsiYXMiOltbMTAsMTIsMjAsMzUsMzUsMjddLDEzOSw5Ny41MiwyOS4yNl0sInN5IjpbWzg3LjQsMzAsMThdLDEzNS40LDk0LjE2LDI4LjI1XSwiZXgiOls0Myw4MywzMy4yXSwiZyI6OTAuN319LHsiaWQiOiIyNi0wNDc1IiwibmFtZSI6Ik5BVkFMVEEsIEpFTk5ZTFlOIERFTElDSUFTIiwic2VjIjoiRUNFRDEtMyIsIm10ZyI6NzcuMjUsImZ0ZyI6ODkuOTgsImZnIjo4My42MSwibXQiOnsid28iOltbMyw1LDldLDE3LDY2LjE1LDE5Ljg1XSwicGIiOltbMzAsNDldLDc5LDkyLjY3LDI3LjhdLCJleCI6WzM0LDc0LDI5LjZdLCJnIjo3Ny4yNX0sImZ0Ijp7ImFzIjpbWzE1LDEyLDE5LDM0LDM1LDI1XSwxNDAsOTcuOTMsMjkuMzhdLCJzeSI6W1s5MC4zLDMwLDE4XSwxMzguMyw5NS4zMiwyOC42XSwiZXgiOls0MCw4MCwzMl0sImciOjg5Ljk4fX0seyJpZCI6IiIsIm5hbWUiOiJQQUxBQ1BBQywgSkVBTkxZTiBBTk5FIiwic2VjIjoiRUNFRDEtMyIsIm10ZyI6NzkuMDIsImZ0ZyI6ODguMDEsImZnIjo4My41MSwibXQiOnsid28iOltbMTAsMiwxMV0sMjMsNzUuMzgsMjIuNjJdLCJwYiI6W1szMCw1MF0sODAsOTMuMzMsMjhdLCJleCI6WzMxLDcxLDI4LjRdLCJnIjo3OS4wMn0sImZ0Ijp7ImFzIjpbWzgsMTAsMjAsMzUsMzQsMjNdLDEzMCw5My43OSwyOC4xNF0sInN5IjpbWzg4LjksMzAsMjBdLDEzOC45LDk1LjU2LDI4LjY3XSwiZXgiOlszOCw3OCwzMS4yXSwiZyI6ODguMDF9fSx7ImlkIjoiMjYtMDQ3NCIsIm5hbWUiOiJQT1NBLCBFU0hBIE1BRSBDT01CUkFTIiwic2VjIjoiRUNFRDEtMyIsIm10ZyI6NzYuNjMsImZ0ZyI6ODYuMzYsImZnIjo4MS41LCJtdCI6eyJ3byI6W1s4LDYsNl0sMjAsNzAuNzcsMjEuMjNdLCJwYiI6W1szMCw0OV0sNzksOTIuNjcsMjcuOF0sImV4IjpbMjksNjksMjcuNl0sImciOjc2LjYzfSwiZnQiOnsiYXMiOltbbnVsbCxudWxsLDE3LDM1LDMxLDI4XSwxMTEsODUuOTMsMjUuNzhdLCJzeSI6W1s4OC4yLDMwLDIwXSwxMzguMiw5NS4yOCwyOC41OF0sImV4IjpbNDAsODAsMzJdLCJnIjo4Ni4zNn19LHsiaWQiOiIyNi0wNDg4IiwibmFtZSI6IlJFT0RBVkEsIENIUklTIEFOTkUgTkFUSVZJREFEIiwic2VjIjoiRUNFRDEtMyIsIm10ZyI6NzkuMjIsImZ0ZyI6ODQuNDcsImZnIjo4MS44NCwibXQiOnsid28iOltbMTAsNiw3XSwyMyw3NS4zOCwyMi42Ml0sInBiIjpbWzMwLDQ3XSw3Nyw5MS4zMywyNy40XSwiZXgiOlszMyw3MywyOS4yXSwiZyI6NzkuMjJ9LCJmdCI6eyJhcyI6W1s1LDcsMjAsMzUsMzQsNV0sMTA2LDgzLjg2LDI1LjE2XSwic3kiOltbODQuOSwzMCwxNl0sMTMwLjksOTIuMzYsMjcuNzFdLCJleCI6WzM5LDc5LDMxLjZdLCJnIjo4NC40N319LHsiaWQiOiIyNi0wNjQzIiwibmFtZSI6IlJPTUVSTywgS1lMQSBBQklHQUVMIFBBU0NVQUwiLCJzZWMiOiJFQ0VEMS0zIiwibXRnIjo4NS41OCwiZnRnIjo5NC4wMiwiZmciOjg5LjgsIm10Ijp7IndvIjpbWzEwLDcsMTJdLDI5LDg0LjYyLDI1LjM4XSwicGIiOltbMzAsNTNdLDgzLDk1LjMzLDI4LjZdLCJleCI6WzM5LDc5LDMxLjZdLCJnIjo4NS41OH0sImZ0Ijp7ImFzIjpbWzEzLDExLDIwLDM1LDM1LDI4XSwxNDIsOTguNzYsMjkuNjNdLCJzeSI6W1s4OS45LDMwLDIwXSwxMzkuOSw5NS45NiwyOC43OV0sImV4IjpbNDksODksMzUuNl0sImciOjk0LjAyfX0seyJpZCI6IjI2LTMzMTQiLCJuYW1lIjoiUk9TLCBQQVRSSUNLIEtFVklOIEJBTklFTCIsInNlYyI6IkVDRUQxLTMiLCJtdGciOjc0LjY1LCJmdGciOjg1LjI5LCJmZyI6NzkuOTcsIm10Ijp7IndvIjpbWzksNCw0XSwxNyw2Ni4xNSwxOS44NV0sInBiIjpbWzI3LDQ3XSw3NCw4OS4zMywyNi44XSwiZXgiOlszMCw3MCwyOF0sImciOjc0LjY1fSwiZnQiOnsiYXMiOltbMTAsMTAsMjAsMzUsMzUsMjVdLDEzNSw5NS44NiwyOC43Nl0sInN5IjpbWzg1LjgsMzAsMTJdLDEyNy44LDkxLjEyLDI3LjM0XSwiZXgiOlszMyw3MywyOS4yXSwiZyI6ODUuMjl9fSx7ImlkIjoiMjYtMDQ2MSIsIm5hbWUiOiJST1hBUywgTklDT0xFIEFOTkUgTUFEUklEIiwic2VjIjoiRUNFRDEtMyIsIm10ZyI6OTAuODMsImZ0ZyI6OTUuMjQsImZnIjo5My4wMywibXQiOnsid28iOltbOSwxMSwxM10sMzMsOTAuNzcsMjcuMjNdLCJwYiI6W1szMCw1Ml0sODIsOTQuNjcsMjguNF0sImV4IjpbNDgsODgsMzUuMl0sImciOjkwLjgzfSwiZnQiOnsiYXMiOltbMTMsOSwyMCwzNSwzNSwyN10sMTM5LDk3LjUyLDI5LjI2XSwic3kiOltbOTMuMiwzMCwyMF0sMTQzLjIsOTcuMjgsMjkuMThdLCJleCI6WzUyLDkyLDM2LjhdLCJnIjo5NS4yNH19LHsiaWQiOiIyNi0wNDMyIiwibmFtZSI6IlNBUk1JRU5UTywgREVOSVNTRSBBTk5FIEJBTEVTVEEiLCJzZWMiOiJFQ0VEMS0zIiwibXRnIjo4Mi45NCwiZnRnIjo4Ny43OSwiZmciOjg1LjM2LCJtdCI6eyJ3byI6W1s4LDcsMTBdLDI1LDc4LjQ2LDIzLjU0XSwicGIiOltbMzAsNDddLDc3LDkxLjMzLDI3LjRdLCJleCI6WzQwLDgwLDMyXSwiZyI6ODIuOTR9LCJmdCI6eyJhcyI6W1tudWxsLG51bGwsMjAsMzUsMzUsMjhdLDExOCw4OC44MywyNi42NV0sInN5IjpbWzkxLjUsMzAsMThdLDEzOS41LDk1LjgsMjguNzRdLCJleCI6WzQxLDgxLDMyLjRdLCJnIjo4Ny43OX19LHsiaWQiOiIyNi0wNDI2IiwibmFtZSI6IlNBUk1JRU5UTywgU0hBSVJBIExVWiBOSU1PIiwic2VjIjoiRUNFRDEtMyIsIm10ZyI6ODIuMjIsImZ0ZyI6OTAsImZnIjo4Ni4xMSwibXQiOnsid28iOltbOCw4LDddLDIzLDc1LjM4LDIyLjYyXSwicGIiOltbMzAsNTRdLDg0LDk2LDI4LjhdLCJleCI6WzM3LDc3LDMwLjhdLCJnIjo4Mi4yMn0sImZ0Ijp7ImFzIjpbWzExLDEyLDIwLDM1LDM1LDI4XSwxNDEsOTguMzQsMjkuNV0sInN5IjpbWzg5LjUsMzAsMThdLDEzNy41LDk1LDI4LjVdLCJleCI6WzQwLDgwLDMyXSwiZyI6OTB9fSx7ImlkIjoiMjYtMDQ1NSIsIm5hbWUiOiJTT0xFRSwgQ1JJU1RJTkUgR1VBTkdDTyIsInNlYyI6IkVDRUQxLTMiLCJtdGciOjc4LjM3LCJmdGciOjg3LjQxLCJmZyI6ODIuODksIm10Ijp7IndvIjpbWzUsNyw3XSwxOSw2OS4yMywyMC43N10sInBiIjpbWzMwLDU0XSw4NCw5NiwyOC44XSwiZXgiOlszMiw3MiwyOC44XSwiZyI6NzguMzd9LCJmdCI6eyJhcyI6W1s3LDgsMjAsMzUsMzUsMjhdLDEzMyw5NS4wMywyOC41MV0sInN5IjpbWzg3LjUsMzAsMjBdLDEzNy41LDk1LDI4LjVdLCJleCI6WzM2LDc2LDMwLjRdLCJnIjo4Ny40MX19LHsiaWQiOiIyNi0zMTQ3IiwibmFtZSI6IlNUQS4gVEVSRVNBLCBBVVRVTU4gTU9MTEFORURBIiwic2VjIjoiRUNFRDEtMyIsIm10ZyI6NzguMTUsImZ0ZyI6ODYuMzMsImZnIjo4Mi4yNCwibXQiOnsid28iOltbNCw3LDExXSwyMiw3My44NSwyMi4xNV0sInBiIjpbWzI3LDQ3XSw3NCw4OS4zMywyNi44XSwiZXgiOlszMyw3MywyOS4yXSwiZyI6NzguMTV9LCJmdCI6eyJhcyI6W1s5LDcsMjAsMzUsMzUsMjhdLDEzNCw5NS40NSwyOC42M10sInN5IjpbWzg0LjEsMzAsMjBdLDEzNC4xLDkzLjY0LDI4LjA5XSwiZXgiOlszNCw3NCwyOS42XSwiZyI6ODYuMzN9fSx7ImlkIjoiMjYtMDM5MCIsIm5hbWUiOiJTVU1QTywgSlVMSUEgTklDT0xFIE9QUkVDSU5BIiwic2VjIjoiRUNFRDEtMyIsIm10ZyI6ODQuMzIsImZ0ZyI6ODguNzIsImZnIjo4Ni41MiwibXQiOnsid28iOltbMTAsOCwxMF0sMjgsODMuMDgsMjQuOTJdLCJwYiI6W1szMCw1M10sODMsOTUuMzMsMjguNl0sImV4IjpbMzcsNzcsMzAuOF0sImciOjg0LjMyfSwiZnQiOnsiYXMiOltbMTIsMTEsMjAsMzUsMzUsMjhdLDE0MSw5OC4zNCwyOS41XSwic3kiOltbOTIuMSwzMCwxOF0sMTQwLjEsOTYuMDQsMjguODFdLCJleCI6WzM2LDc2LDMwLjRdLCJnIjo4OC43Mn19LHsiaWQiOiIyNi0wNDM3IiwibmFtZSI6IlRST1lPLCBFLUpBWSBTQUxWQURPUiIsInNlYyI6IkVDRUQxLTMiLCJtdGciOjg3LjcxLCJmdGciOjkyLjAyLCJmZyI6ODkuODYsIm10Ijp7IndvIjpbWzUsOSwxN10sMzEsODcuNjksMjYuMzFdLCJwYiI6W1szMCw0NV0sNzUsOTAsMjddLCJleCI6WzQ2LDg2LDM0LjRdLCJnIjo4Ny43MX0sImZ0Ijp7ImFzIjpbWzE0LDExLDIwLDM0LDMyLDI3XSwxMzgsOTcuMSwyOS4xM10sInN5IjpbWzg3LjQsMzAsMjBdLDEzNy40LDk0Ljk2LDI4LjQ5XSwiZXgiOls0Niw4NiwzNC40XSwiZyI6OTIuMDJ9fSx7ImlkIjoiMjYtMzE0MyIsIm5hbWUiOiJUUk9ZTywgSkhBU1BFUiBORU8gUEFESUxMQSIsInNlYyI6IkVDRUQxLTMiLCJtdGciOjc3Ljk1LCJmdGciOjcyLjg5LCJmZyI6NzUuNDIsIm10Ijp7IndvIjpbWzEwLDcsNV0sMjIsNzMuODUsMjIuMTVdLCJwYiI6W1szMCw0NV0sNzUsOTAsMjddLCJleCI6WzMyLDcyLDI4LjhdLCJnIjo3Ny45NX0sImZ0Ijp7ImFzIjpbWzEwLDEwLDE2LDEwLDEwLG51bGxdLDU2LDYzLjE3LDE4Ljk1XSwic3kiOltbNzkuNSwzMCwyMF0sMTI5LjUsOTEuOCwyNy41NF0sImV4IjpbMjYsNjYsMjYuNF0sImciOjcyLjg5fX0seyJpZCI6IjI2LTA0NjQiLCJuYW1lIjoiVkFSR0FTLCBGUkVDWS1BTiBST1NBUklPIiwic2VjIjoiRUNFRDEtMyIsIm10ZyI6ODUuNzIsImZ0ZyI6NDEuMiwiZmciOjYzLjQ2LCJtdCI6eyJ3byI6W1s5LDcsMTJdLDI4LDgzLjA4LDI0LjkyXSwicGIiOltbMzAsNTRdLDg0LDk2LDI4LjhdLCJleCI6WzQwLDgwLDMyXSwiZyI6ODUuNzJ9LCJmdCI6eyJhcyI6W1tudWxsLG51bGwsbnVsbCxudWxsLG51bGwsbnVsbF0sMCw0MCwxMl0sInN5IjpbW251bGwsbnVsbCwxMF0sMTAsNDQsMTMuMl0sImV4IjpbbnVsbCw0MCwxNl0sImciOjQxLjJ9fSx7ImlkIjoiMjYtMDQzNiIsIm5hbWUiOiJWSUxMQUZMT1IsIE1BLiBBTkdFTElDQSBUT1JJQklPIiwic2VjIjoiRUNFRDEtMyIsIm10ZyI6NzIsImZ0ZyI6ODUuMDQsImZnIjo3OC41MiwibXQiOnsid28iOltbNyw1LDFdLDEzLDYwLDE4XSwicGIiOltbMzAsNTJdLDgyLDk0LjY3LDI4LjRdLCJleCI6WzI0LDY0LDI1LjZdLCJnIjo3Mn0sImZ0Ijp7ImFzIjpbWzEyLDEwLDE4LDMyLDM1LDVdLDExMiw4Ni4zNCwyNS45XSwic3kiOltbODguMSwzMCwxOF0sMTM2LjEsOTQuNDQsMjguMzNdLCJleCI6WzM3LDc3LDMwLjhdLCJnIjo4NS4wNH19LHsiaWQiOiIyNi0wNDU3IiwibmFtZSI6IlZJTExBUkVTLCBKRVJSWSBCRUxMRSBNRU1CUkVCRSIsInNlYyI6IkVDRUQxLTMiLCJtdGciOjg0LjIsImZ0ZyI6OTAuMjIsImZnIjo4Ny4yMSwibXQiOnsid28iOltbNiw4LDEyXSwyNiw4MCwyNF0sInBiIjpbWzMwLDUzXSw4Myw5NS4zMywyOC42XSwiZXgiOlszOSw3OSwzMS42XSwiZyI6ODQuMn0sImZ0Ijp7ImFzIjpbWzExLDExLDIwLDM1LDM1LDI4XSwxNDAsOTcuOTMsMjkuMzhdLCJzeSI6W1s4OSwzMCwxOF0sMTM3LDk0LjgsMjguNDRdLCJleCI6WzQxLDgxLDMyLjRdLCJnIjo5MC4yMn19LHsiaWQiOiIyNi0wNDg5IiwibmFtZSI6IldBVElXQVQsIEpBTUVMTEUgRURVQVJEIE1BTkFCTyIsInNlYyI6IkVDRUQxLTMiLCJtdGciOjg5LjIzLCJmdGciOjkzLjM2LCJmZyI6OTEuMjksIm10Ijp7IndvIjpbWzgsMTIsMTNdLDMzLDkwLjc3LDI3LjIzXSwicGIiOltbMzAsNTRdLDg0LDk2LDI4LjhdLCJleCI6WzQzLDgzLDMzLjJdLCJnIjo4OS4yM30sImZ0Ijp7ImFzIjpbWzEzLG51bGwsMjAsMzUsMzUsMjZdLDEyOSw5My4zOCwyOC4wMV0sInN5IjpbWzkxLjIsMzAsMjBdLDE0MS4yLDk2LjQ4LDI4Ljk0XSwiZXgiOls1MSw5MSwzNi40XSwiZyI6OTMuMzZ9fV0sInJlcXVpcmVMYXN0TmFtZSI6dHJ1ZX0=";
+    const STANDALONE_MODE = true;
+
+    let portalData = {
+      sections: {},
+      students: [],
+      requireLastName: false
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (EMBEDDED_PAYLOAD_B64) {
+        try {
+          const binary = atob(EMBEDDED_PAYLOAD_B64);
+          const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+          const jsonStr = new TextDecoder().decode(bytes);
+          portalData = JSON.parse(jsonStr);
+          updateDatasetUI();
+        } catch (e) {
+          console.error("Failed to decode embedded grade data:", e);
+        }
+      }
+      if (STANDALONE_MODE) {
+        const btn = document.getElementById('toggleAdminBtn');
+        if (btn) btn.remove();
+      }
+    });
+
+    function updateDatasetUI() {
+      const count = portalData.students.length;
+      const secCount = Object.keys(portalData.sections).length;
+      const badge = document.getElementById('datasetBadge');
+      if (badge) {
+        if (count > 0) {
+          badge.textContent = `${count} Students • ${secCount} Classes Ready`;
+          badge.className = "hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200";
+        } else {
+          badge.textContent = "No Grade Sheet Loaded";
+        }
+      }
+      const lnGroup = document.getElementById('lastNameGroup');
+      if (lnGroup) {
+        lnGroup.classList.toggle('hidden', !portalData.requireLastName);
+      }
+      const lnToggle = document.getElementById('requireLastNameToggle');
+      if (lnToggle) lnToggle.checked = !!portalData.requireLastName;
+    }
+
+    // Teacher Admin PIN Flow
+    function handleAdminToggle() {
+      const adminSec = document.getElementById('adminView');
+      if (!adminSec.classList.contains('hidden')) {
+        showStudentView();
+        return;
+      }
+      document.getElementById('pinPromptInput').value = '';
+      document.getElementById('pinError').classList.add('hidden');
+      document.getElementById('pinModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('pinPromptInput').focus(), 50);
+    }
+
+    function closePinModal() {
+      document.getElementById('pinModal').classList.add('hidden');
+    }
+
+    function verifyPin() {
+      const entered = document.getElementById('pinPromptInput').value.trim();
+      const currentPin = document.getElementById('adminPinInput').value.trim() || '1234';
+      if (entered === currentPin) {
+        closePinModal();
+        document.getElementById('studentView').classList.add('hidden');
+        document.getElementById('adminView').classList.remove('hidden');
+        document.getElementById('toggleAdminBtn').textContent = 'Student View';
+      } else {
+        document.getElementById('pinError').classList.remove('hidden');
+      }
+    }
+
+    function showStudentView() {
+      document.getElementById('adminView').classList.add('hidden');
+      document.getElementById('studentView').classList.remove('hidden');
+      document.getElementById('toggleAdminBtn').textContent = 'Teacher Admin';
+    }
+
+    function toggleLastNameSetting() {
+      portalData.requireLastName = document.getElementById('requireLastNameToggle').checked;
+      updateDatasetUI();
+    }
+
+    // Excel Parser tailored to the 3-sheet PROFED Grade Sheet structure
+    function handleFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const data = new Uint8Array(e.target.result);
+        const workbook = XLSX.read(data, { type: 'array' });
+
+        const sections = {};
+        const students = [];
+        const missingIds = [];
+
+        workbook.SheetNames.forEach(sheetName => {
+          const ws = workbook.Sheets[sheetName];
+          const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: null });
+          if (!rows || rows.length < 6) return;
+
+          const sectionTitle = (rows[1] && rows[1][70]) ? String(rows[1][70]).trim() : sheetName;
+          const courseTitle = (rows[2] && rows[2][70]) ? String(rows[2][70]).trim() : '';
+
+          const getItems = (startCol, endCol) => {
+            const labels = [];
+            const maxes = [];
+            const cols = [];
+            for (let c = startCol; c <= endCol; c++) {
+              const lbl = rows[2] ? rows[2][c] : null;
+              const perf = rows[4] ? rows[4][c] : null;
+              if (lbl !== null && String(lbl).trim() !== '' && perf !== null && !isNaN(Number(perf))) {
+                cols.push(c);
+                labels.push(String(lbl).trim());
+                maxes.push(Number(perf));
+              }
+            }
+            return { cols, labels, maxes };
+          };
+
+          const mtWo = getItems(3, 11);
+          const mtPb = getItems(16, 24);
+          const mtExMax = (rows[4] && !isNaN(Number(rows[4][29]))) ? Number(rows[4][29]) : 60;
+
+          const ftAs = getItems(37, 45);
+          const ftSy = getItems(50, 58);
+          const ftExMax = (rows[4] && !isNaN(Number(rows[4][63]))) ? Number(rows[4][63]) : 60;
+
+          const mtWoMaxTot = (rows[4] && !isNaN(Number(rows[4][12]))) ? Number(rows[4][12]) : mtWo.maxes.reduce((a, b) => a + b, 0);
+          const mtPbMaxTot = (rows[4] && !isNaN(Number(rows[4][25]))) ? Number(rows[4][25]) : mtPb.maxes.reduce((a, b) => a + b, 0);
+          const ftAsMaxTot = (rows[4] && !isNaN(Number(rows[4][46]))) ? Number(rows[4][46]) : ftAs.maxes.reduce((a, b) => a + b, 0);
+          const ftSyMaxTot = (rows[4] && !isNaN(Number(rows[4][59]))) ? Number(rows[4][59]) : ftSy.maxes.reduce((a, b) => a + b, 0);
+
+          sections[sheetName] = {
+            name: sectionTitle,
+            course: courseTitle,
+            mt: {
+              wo: { labels: mtWo.labels, maxes: mtWo.maxes, maxTot: mtWoMaxTot },
+              pb: { labels: mtPb.labels, maxes: mtPb.maxes, maxTot: mtPbMaxTot },
+              exMax: mtExMax
+            },
+            ft: {
+              as: { labels: ftAs.labels, maxes: ftAs.maxes, maxTot: ftAsMaxTot },
+              sy: { labels: ftSy.labels, maxes: ftSy.maxes, maxTot: ftSyMaxTot },
+              exMax: ftExMax
+            }
+          };
+
+          const num = (r, c) => {
+            if (!rows[r]) return null;
+            const v = rows[r][c];
+            if (v === null || v === undefined || String(v).trim() === '') return null;
+            const n = Number(v);
+            return isNaN(n) ? null : Math.round(n * 100) / 100;
+          };
+
+          for (let r = 5; r < rows.length; r++) {
+            const rawName = rows[r] ? rows[r][1] : null;
+            const rawId = rows[r] ? rows[r][2] : null;
+            if ((rawName === null || String(rawName).trim() === '') && (rawId === null || String(rawId).trim() === '')) {
+              continue;
+            }
+            const cleanName = rawName ? String(rawName).trim() : '';
+            const cleanId = rawId ? String(rawId).trim() : '';
+
+            if (!cleanId && cleanName) {
+              missingIds.push(`${cleanName} (${sheetName})`);
+            }
+
+            students.push({
+              id: cleanId,
+              name: cleanName,
+              sec: sheetName,
+              mtg: num(r, 71),
+              ftg: num(r, 72),
+              fg: num(r, 73),
+              mt: {
+                wo: [mtWo.cols.map(c => num(r, c)), num(r, 12), num(r, 13), num(r, 14)],
+                pb: [mtPb.cols.map(c => num(r, c)), num(r, 25), num(r, 26), num(r, 27)],
+                ex: [num(r, 29), num(r, 30), num(r, 31)],
+                g: num(r, 32)
+              },
+              ft: {
+                as: [ftAs.cols.map(c => num(r, c)), num(r, 46), num(r, 47), num(r, 48)],
+                sy: [ftSy.cols.map(c => num(r, c)), num(r, 59), num(r, 60), num(r, 61)],
+                ex: [num(r, 63), num(r, 64), num(r, 65)],
+                g: num(r, 67)
+              }
+            });
+          }
+        });
+
+        portalData.sections = sections;
+        portalData.students = students;
+        portalData.requireLastName = document.getElementById('requireLastNameToggle').checked;
+
+        updateDatasetUI();
+        renderAdminPreview(missingIds);
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function renderAdminPreview(missingIds) {
+      const box = document.getElementById('adminSummaryBox');
+      box.classList.remove('hidden');
+
+      const secKeys = Object.keys(portalData.sections);
+      document.getElementById('loadedStatsText').textContent =
+        `Successfully loaded ${portalData.students.length} students across ${secKeys.length} classes.`;
+      document.getElementById('loadedSheetsText').textContent =
+        secKeys.map(k => `${portalData.sections[k].name} (${portalData.students.filter(s => s.sec === k).length})`).join('  •  ');
+
+      const warn = document.getElementById('missingIdWarning');
+      if (missingIds.length > 0) {
+        warn.classList.remove('hidden');
+        warn.textContent = `Note: Missing Student Number for: ${missingIds.join(', ')}. Add their ID in Excel so they can look up their grade.`;
+      } else {
+        warn.classList.add('hidden');
+      }
+
+      document.getElementById('previewCount').textContent = `${portalData.students.length} records`;
+      const tbody = document.getElementById('previewTableBody');
+      tbody.innerHTML = portalData.students.map(s => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-medium text-slate-600">${escapeHtml(s.sec)}</td>
+          <td class="py-2 px-3 font-mono ${s.id ? 'text-slate-900' : 'text-rose-600 font-bold'}">${escapeHtml(s.id || 'MISSING ID')}</td>
+          <td class="py-2 px-3 text-slate-800">${escapeHtml(s.name)}</td>
+          <td class="py-2 px-3 text-right font-mono">${fmtNum(s.mtg)}</td>
+          <td class="py-2 px-3 text-right font-mono">${fmtNum(s.ftg)}</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-indigo-700">${fmtNum(s.fg)}</td>
+        </tr>
+      `).join('');
+    }
+
+    // Export Standalone Student-Only HTML
+    function exportStandalonePortal() {
+      if (!portalData.students.length) {
+        alert("Please upload your Excel grade sheet first.");
+        return;
+      }
+      const jsonStr = JSON.stringify(portalData);
+      const bytes = new TextEncoder().encode(jsonStr);
+      let binary = '';
+      for (let i = 0; i < bytes.length; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      const b64 = btoa(binary);
+
+      let html = document.documentElement.outerHTML;
+      html = html.replace(/const EMBEDDED_PAYLOAD_B64 = ".*?";/, `const EMBEDDED_PAYLOAD_B64 = "${b64}";`);
+      html = html.replace(/const STANDALONE_MODE = true;/, `const STANDALONE_MODE = true;`);
+
+      const blob = new Blob(['<!DOCTYPE html>\n' + html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'student-grades-portal.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Student Grade Lookup
+    function lookupStudent(e) {
+      e.preventDefault();
+      const errBox = document.getElementById('lookupError');
+      const resBox = document.getElementById('resultContainer');
+      errBox.classList.add('hidden');
+
+      if (!portalData.students.length) {
+        errBox.textContent = "Grade data has not been uploaded yet. Please contact your instructor.";
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const queryId = document.getElementById('studentIdInput').value.trim().toLowerCase();
+      if (!queryId) return;
+
+      const student = portalData.students.find(s => s.id && s.id.toLowerCase() === queryId);
+      if (!student) {
+        resBox.classList.add('hidden');
+        errBox.textContent = "No record found for that Student Number. Please double-check your ID format (e.g., 25-0060 or 26-3278).";
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (portalData.requireLastName) {
+        const lnInput = document.getElementById('lastNameInput').value.trim().toLowerCase();
+        const studentLastName = (student.name.split(',')[0] || '').trim().toLowerCase();
+        if (!lnInput || lnInput !== studentLastName) {
+          resBox.classList.add('hidden');
+          errBox.textContent = "Student Number and Last Name do not match our records.";
+          errBox.classList.remove('hidden');
+          return;
+        }
+      }
+
+      renderStudentCard(student);
+    }
+
+    function renderStudentCard(s) {
+      const sec = portalData.sections[s.sec] || { name: s.sec, course: '', mt: {}, ft: {} };
+      document.getElementById('resSection').textContent = sec.name;
+      document.getElementById('resCourse').textContent = sec.course;
+      document.getElementById('resName').textContent = s.name;
+      document.getElementById('resId').textContent = s.id;
+
+      const fg = s.fg !== null ? s.fg : ((s.mtg + s.ftg) / 2);
+      document.getElementById('resFinalGrade').textContent = fmtNum(fg);
+      document.getElementById('resMtg').textContent = fmtNum(s.mtg);
+      document.getElementById('resFtg').textContent = fmtNum(s.ftg);
+      document.getElementById('resAvg').textContent = fmtNum(fg);
+
+      const passed = fg >= 75;
+      const remEl = document.getElementById('resRemarks');
+      remEl.textContent = passed ? 'PASSED' : 'FAILED / FOR COMPLETION';
+      remEl.className = passed
+        ? 'inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800'
+        : 'inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800';
+
+      document.getElementById('mtBadge').textContent = `MTG: ${fmtNum(s.mtg)}`;
+      document.getElementById('ftBadge').textContent = `FTG: ${fmtNum(s.ftg)}`;
+
+      // Render Midterm Components
+      const mtHtml = [
+        renderItemGroup('Written Outputs (30%)', sec.mt.wo, s.mt.wo, 'indigo'),
+        renderItemGroup('Performance-Based Outputs (30%)', sec.mt.pb, s.mt.pb, 'indigo'),
+        renderExamGroup('Midterm Major Exam (40%)', sec.mt.exMax, s.mt.ex, 'indigo')
+      ].join('');
+      document.getElementById('mtComponents').innerHTML = mtHtml;
+
+      // Render Final Term Components
+      const ftHtml = [
+        renderItemGroup('Asynchronous Activities & Outputs (30%)', sec.ft.as, s.ft.as, 'blue'),
+        renderItemGroup('Synchronous / F2F Activities (30%)', sec.ft.sy, s.ft.sy, 'blue'),
+        renderExamGroup('Final Major Exam (40%)', sec.ft.exMax, s.ft.ex, 'blue')
+      ].join('');
+      document.getElementById('ftComponents').innerHTML = ftHtml;
+
+      const resBox = document.getElementById('resultContainer');
+      resBox.classList.remove('hidden');
+      resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function renderItemGroup(title, meta, data, color) {
+      if (!meta || !data) return '';
+      const [scores, total, rating, weighted] = data;
+      const itemsHtml = meta.labels.map((lbl, i) => {
+        const sc = scores[i];
+        const mx = meta.maxes[i];
+        const disp = sc === null ? '<span class="text-rose-500 font-medium">No Score</span>' : `<span class="font-semibold text-slate-800">${sc}</span> <span class="text-slate-400">/ ${mx}</span>`;
+        return `
+          <div class="flex items-center justify-between text-xs py-1">
+            <span class="text-slate-600">${escapeHtml(lbl)}</span>
+            <span class="font-mono">${disp}</span>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-slate-800">${escapeHtml(title)}</span>
+            <span class="text-xs font-bold text-${color}-700 bg-${color}-100/70 px-2 py-0.5 rounded">
+              +${fmtNum(weighted)} pts
+            </span>
+          </div>
+          <div class="divide-y divide-slate-200/60 border-y border-slate-200/60 my-1.5">
+            ${itemsHtml}
+          </div>
+          <div class="flex items-center justify-between text-xs pt-1.5 text-slate-600">
+            <span>Total: <strong class="text-slate-800 font-mono">${fmtNum(total)} / ${meta.maxTot}</strong></span>
+            <span>Rating: <strong class="text-slate-800 font-mono">${fmtNum(rating)}%</strong></span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExamGroup(title, maxScore, data, color) {
+      if (!data) return '';
+      const [score, rating, weighted] = data;
+      const disp = score === null ? '<span class="text-rose-500 font-medium">No Score</span>' : `<span class="font-semibold text-slate-800">${score}</span> <span class="text-slate-400">/ ${maxScore}</span>`;
+      return `
+        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold text-slate-800">${escapeHtml(title)}</span>
+            <span class="text-xs font-bold text-${color}-700 bg-${color}-100/70 px-2 py-0.5 rounded">
+              +${fmtNum(weighted)} pts
+            </span>
+          </div>
+          <div class="flex items-center justify-between text-xs pt-1 text-slate-600">
+            <span>Raw Score: <span class="font-mono">${disp}</span></span>
+            <span>Rating: <strong class="text-slate-800 font-mono">${fmtNum(rating)}%</strong></span>
+          </div>
+        </div>
+      `;
+    }
+
+    function clearLookup() {
+      document.getElementById('studentIdInput').value = '';
+      document.getElementById('lastNameInput').value = '';
+      document.getElementById('lookupError').classList.add('hidden');
+      document.getElementById('resultContainer').classList.add('hidden');
+      document.getElementById('studentIdInput').focus();
+    }
+
+    function fmtNum(val) {
+      if (val === null || val === undefined || isNaN(val)) return '—';
+      return Number(val).toFixed(2);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+
+</body></html>
